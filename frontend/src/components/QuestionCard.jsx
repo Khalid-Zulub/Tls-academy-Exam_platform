@@ -62,11 +62,19 @@ const QuestionCard = ({
         {question?.question_text}
       </div>
 
+      {question?.code_snippet && (
+        <pre className="question-code"><code>{formatCode(question.code_snippet)}</code></pre>
+      )}
+
       <div className="options-container">
         {['A', 'B', 'C', 'D'].map((option) => {
           const optionText = question?.[`option_${option.toLowerCase()}`];
           const isSelected = selectedAnswer === option;
           const isDisabled = timeExpired;
+          // code_options: true/false from the DB (MySQL returns 1/0); null keeps the old "<" heuristic
+          const showAsCode = question?.code_options == null
+            ? Boolean(optionText && optionText.includes('<'))
+            : Boolean(Number(question.code_options));
 
           return (
             <div
@@ -76,7 +84,7 @@ const QuestionCard = ({
             >
               <div className="option-label">{option})</div>
               <div className="option-content">
-                {optionText && optionText.includes('<') ? (
+                {showAsCode ? (
                   <pre><code>{formatCode(optionText)}</code></pre>
                 ) : (
                   <div>{optionText}</div>

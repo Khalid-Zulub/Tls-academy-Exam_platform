@@ -17,7 +17,7 @@
 }
 
 .exam-header h1 {
-  color: #667eea;
+  color: var(--topic, #667eea);
   margin-bottom: 10px;
   font-size: 28px;
 }
@@ -62,7 +62,7 @@
 }
 
 .question-list h3 {
-  color: #667eea;
+  color: var(--topic, #667eea);
   margin-bottom: 10px;
   font-size: 18px;
   border-bottom: 2px solid #e0e0e0;
@@ -101,10 +101,10 @@
 
 /* Current question */
 .question-btn.current {
-  border-color: #667eea;
-  background: #667eea;
+  border-color: var(--topic, #667eea);
+  background: var(--topic, #667eea);
   color: white;
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--topic, #667eea) 30%, transparent);
   cursor: default;
 }
 
@@ -117,9 +117,9 @@
 }
 
 .question-btn.answered.current {
-  background: #667eea;
+  background: var(--topic, #667eea);
   color: white;
-  border-color: #667eea;
+  border-color: var(--topic, #667eea);
 }
 
 /* Past questions (answered but not current) */
@@ -185,4 +185,43 @@
     gap: 15px;
     align-items: flex-start;
   }
+}
+
+/* Topic colour stripe under each question number */
+.question-btn::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cell-topic, transparent);
+}
+
+.question-btn.current::before {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.topic-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 12px;
+  color: #555;
+}
+
+.topic-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topic-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }

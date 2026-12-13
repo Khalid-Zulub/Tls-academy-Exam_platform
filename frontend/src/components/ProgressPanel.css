@@ -7,7 +7,7 @@
 }
 
 .progress-panel h3 {
-  color: #667eea;
+  color: var(--topic, #667eea);
   margin-bottom: 20px;
   font-size: 20px;
   border-bottom: 2px solid #e0e0e0;
@@ -66,7 +66,7 @@
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #667eea, #764ba2);
+  background: linear-gradient(90deg, var(--topic, #667eea), color-mix(in srgb, var(--topic, #667eea) 65%, #000));
   transition: width 0.3s ease;
 }
 

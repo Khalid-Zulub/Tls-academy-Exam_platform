@@ -5,6 +5,7 @@ import { questionsAPI, answersAPI } from '../services/api';
 import QuestionCard from '../components/QuestionCard';
 import ProgressPanel from '../components/ProgressPanel';
 import Results from '../components/Results';
+import { getTopic, topicStyle } from '../utils/topicColors';
 import './Exam.css';
 
 const Exam = () => {
@@ -185,9 +186,14 @@ const Exam = () => {
   const currentQuestion = questions[currentQuestionIndex];
   const currentAnswer = answers[currentQuestion.id] || null;
   const isLast = currentQuestionIndex === questions.length - 1;
+  // Topics in exam order, for the legend under the question grid
+  const examTopics = [...new Map(questions.map(q => {
+    const t = getTopic(q.section);
+    return [t.key, t];
+  })).values()];
 
   return (
-    <div className="exam-container">
+    <div className="exam-container" style={topicStyle(currentQuestion.section)}>
       <div className="exam-header">
         <div>
           <h1>Telesom Academy - Full Stack Developer Exam</h1>
@@ -231,6 +237,7 @@ const Exam = () => {
                 return (
                   <div
                     key={q.id}
+                    style={{ '--cell-topic': getTopic(q.section).color }}
                     className={`question-btn ${isCurrent ? 'current' : ''} ${isAnswered ? 'answered' : ''} ${isPast ? 'past' : ''} ${isFuture ? 'future' : ''}`}
                     title={isFuture ? 'Locked - Answer questions sequentially' : isPast ? 'Already answered' : isCurrent ? 'Current question' : ''}
                   >
@@ -239,6 +246,16 @@ const Exam = () => {
                 );
               })}
             </div>
+            {examTopics.length > 1 && (
+              <div className="topic-legend">
+                {examTopics.map(t => (
+                  <span key={t.key} className="topic-legend-item">
+                    <span className="topic-dot" style={{ background: t.color }} />
+                    {t.label}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

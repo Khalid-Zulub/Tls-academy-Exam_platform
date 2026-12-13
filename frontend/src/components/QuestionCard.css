@@ -18,11 +18,11 @@
 .question-number {
   font-size: 18px;
   font-weight: bold;
-  color: #667eea;
+  color: var(--topic, #667eea);
 }
 
 .question-section {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, var(--topic, #667eea), color-mix(in srgb, var(--topic, #667eea) 65%, #000));
   color: white;
   padding: 6px 15px;
   border-radius: 20px;
@@ -36,6 +36,23 @@
   margin-bottom: 25px;
   line-height: 1.6;
   font-weight: 500;
+}
+
+.question-code {
+  margin: -10px 0 25px;
+  background: #2d2d2d;
+  color: #f8f8f2;
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.question-code code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
 }
 
 .options-container {
@@ -55,15 +72,15 @@
 }
 
 .option:hover:not(.disabled) {
-  border-color: #667eea;
-  background: #f8f9ff;
+  border-color: var(--topic, #667eea);
+  background: var(--topic-soft, #f8f9ff);
   transform: translateX(5px);
 }
 
 .option.selected {
-  border-color: #667eea;
-  background: #f0f4ff;
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+  border-color: var(--topic, #667eea);
+  background: var(--topic-soft, #f0f4ff);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--topic, #667eea) 20%, transparent);
 }
 
 .option.disabled {
@@ -73,7 +90,7 @@
 
 .option-label {
   font-weight: bold;
-  color: #667eea;
+  color: var(--topic, #667eea);
   margin-right: 15px;
   font-size: 18px;
   min-width: 30px;
@@ -120,7 +137,7 @@
 
 .btn-next {
   padding: 14px 40px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--topic, #667eea) 0%, color-mix(in srgb, var(--topic, #667eea) 65%, #000) 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -132,10 +149,16 @@
 
 .btn-next:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 5px 20px color-mix(in srgb, var(--topic, #667eea) 40%, transparent);
 }
 
 .btn-next:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Topic colour: a top accent that follows the current question's topic */
+.question-card {
+  border-top: 5px solid var(--topic, #667eea);
+  transition: border-color 0.3s;
 }
