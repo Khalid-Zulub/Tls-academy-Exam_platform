@@ -1,1202 +1,802 @@
-# 📝 FULL STACK DEVELOPER - COMPREHENSIVE EXAM
-## Telesom Academy - Final Assessment
-
-**Student Name:** _______________________
-**Date:** _______________________
-**Duration:** 90 minutes
-**Total Questions:** 40
-
----
-
-## Instructions:
-- Read each question carefully
-- Select ONLY ONE correct answer for each question
-- Mark your answer clearly
-- Each question carries equal marks
-
----
-
-# 🎯 SECTION A: HTML5 (Questions 1-8)
-
----
-
-### **1. Which is the CORRECT HTML5 semantic structure?**
-
+Full Stack Developer — Advanced Comprehensive Exam
+Dec 13, 2026 · @Gulleid
+Exam details and instructions
+This exam contains 65 multiple-choice questions in three sections. It covers HTML5, CSS3, React, Node.js, Express, MySQL and MongoDB.
+Student name: ______________________  Student ID: ______________
+Duration: 120 minutes  Total questions: 65  Marks: 1 per question
+Section
+Format
+Questions
+Count
+A
+Code syntax and API usage
+1–15
+15
+B
+Coding logic: predict the output or diagnose the defect
+16–45
+30
+C
+Theory and concepts
+46–65
+20
+Instructions
+1.  Read every question in its entirety before committing to an answer; several distractors are deliberately plausible.
+2.  Select exactly one option per question. Where more than one option appears partially defensible, choose the most accurate and complete one.
+3.  Unless stated otherwise, assume Node.js 20+, Express 4, React 18+ without StrictMode, MySQL 8 and Mongoose 8.
+4.  Code is executed exactly as written; do not assume any missing imports or middleware unless the question says so.
+5.  No reference materials, devices or collaboration are permitted.
+Section A: Code syntax and API usage (Questions 1–15)
+Each question asks which snippet is syntactically and semantically correct for the stated purpose.
+1. Which markup programmatically associates a label with its input, thereby satisfying accessibility requirements? (HTML)
 A)
-```html
-<div class="header">
-  <div class="nav">Navigation</div>
-</div>
-```
-
+<label name="email">Email</label>
+<input name="email" type="email">
 B)
-```html
-<header>
-  <nav>Navigation</nav>
-</header>
-```
-
+<label for="email">Email</label>
+<input id="email" type="email">
 C)
-```html
-<head>
-  <navigation>Navigation</navigation>
-</head>
-```
-
+<label ref="email">Email</label>
+<input id="email" type="email">
 D)
-```html
-<top>
-  <menu>Navigation</menu>
-</top>
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **2. Which HTML5 input type is used for email validation?**
-
+<label bind="email">Email</label>
+<input id="email" type="email">
+2. Which attribute instructs the browser to postpone fetching an off-screen image until it approaches the viewport? (HTML)
+A) <img src="hero.jpg" alt="Hero" defer>
+B) <img src="hero.jpg" alt="Hero" async>
+C) <img src="hero.jpg" alt="Hero" loading="lazy">
+D) <img src="hero.jpg" alt="Hero" lazy="true">
+3. A container declares grid-template-areas: "header header" "sidebar main";. Which rule places .site-header in the header region? (CSS)
+A) .site-header { grid-area: header; }
+B) .site-header { grid-name: header; }
+C) .site-header { area: header; }
+D) .site-header { grid-template: header; }
+4. The custom property --primary: #0a66c2; is declared on :root. Which declaration correctly consumes it? (CSS)
+A) color: $primary;
+B) color: var(--primary);
+C) color: @primary;
+D) color: --primary();
+5. Which hook invocation executes its callback exactly once, immediately after the component's initial mount? (React)
+A) useEffect(() => { fetchData(); });
+B) useEffect(() => { fetchData(); }, []);
+C) useEffect(() => { fetchData(); }, [mount]);
+D) useEffect.once(() => { fetchData(); });
+6. Which code correctly obtains a reference to a DOM input and focuses it imperatively? (React)
 A)
-```html
-<input type="text" pattern="email">
-```
-
+const inputRef = useState(null);
+<input ref={inputRef} />
+inputRef.focus();
 B)
-```html
-<input type="mail">
-```
-
+const inputRef = createElement('input');
+inputRef.focus();
 C)
-```html
-<input type="email">
-```
-
+<input id="name" />
+ref.name.focus();
 D)
-```html
-<input type="text" validate="email">
-```
-
-✅ **Correct Answer:** C
-
----
-
-### **3. Which form element is used for multiple selections?**
-
+const inputRef = useRef(null);
+<input ref={inputRef} />
+inputRef.current.focus();
+7. Which statement correctly reads the current value of ThemeContext inside a function component? (React)
+A) const theme = useContext(ThemeContext);
+B) const theme = ThemeContext.value;
+C) const theme = useState(ThemeContext);
+D) const theme = useContext('ThemeContext');
+8. Which export in math.js allows const { add } = require('./math'); to work under CommonJS? (Node.js)
+A) exports = { add };
+B) module.exports = { add };
+C) export default add;
+D) module.export = { add };
+9. Which signature does Express recognise as error-handling middleware? (Express)
+A) app.use((req, res, next) => { res.status(500).send('Error'); });
+B) app.error((err, req, res) => { res.status(500).send('Error'); });
+C) app.use((err, req, res, next) => { res.status(500).json({ message: err.message }); });
+D) app.use((req, res, err) => { res.status(500).send('Error'); });
+10. Which code ensures that GET /api/users/profile reaches the router's /profile handler? (Express)
 A)
-```html
-<select>
-  <option value="a">A</option>
-  <option value="b">B</option>
-</select>
-```
-
+const router = express.Router();
+router.get('/profile', handler);
+app.get('/api/users', router.profile);
 B)
-```html
-<select multiple>
-  <option value="a">A</option>
-  <option value="b">B</option>
-</select>
-```
-
+const router = express.Router();
+router.get('/profile', handler);
+app.router('/api/users', router);
 C)
-```html
-<multiselect>
-  <option value="a">A</option>
-</multiselect>
-```
-
+const router = express.Router();
+router.get('/profile', handler);
+router.use('/api/users', app);
 D)
-```html
-<input type="checkbox-select">
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **4. Which tag creates an audio player in HTML5?**
-
-A)
-```html
-<sound src="audio.mp3"></sound>
-```
-
-B)
-```html
-<audio controls>
-  <source src="audio.mp3" type="audio/mpeg">
-</audio>
-```
-
-C)
-```html
-<music src="audio.mp3"></music>
-```
-
-D)
-```html
-<media type="audio" src="audio.mp3"></media>
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **5. Which is the correct video tag with controls?**
-
-A)
-```html
-<video src="movie.mp4" />
-```
-
-B)
-```html
-<vid controls>
-  <source src="movie.mp4">
-</vid>
-```
-
-C)
-```html
-<video controls>
-  <source src="movie.mp4" type="video/mp4">
-</video>
-```
-
-D)
-```html
-<media-player src="movie.mp4"></media-player>
-```
-
-✅ **Correct Answer:** C
-
----
-
-### **6. What is the purpose of the `required` attribute?**
-
-A) Makes the field optional
-B) Makes the field mandatory before form submission
-C) Adds red border to input
-D) Validates email format
-
-✅ **Correct Answer:** B
-
----
-
-### **7. Which HTML5 element represents a footer section?**
-
-A) `<bottom>`
-B) `<footer>`
-C) `<end>`
-D) `<footersection>`
-
-✅ **Correct Answer:** B
-
----
-
-### **8. Which attribute makes a text input accept only numbers?**
-
-A)
-```html
-<input type="text" pattern="number">
-```
-
-B)
-```html
-<input type="num">
-```
-
-C)
-```html
-<input type="number">
-```
-
-D)
-```html
-<input type="text" validate="numeric">
-```
-
-✅ **Correct Answer:** C
-
----
-
-# 🎨 SECTION B: CSS3 (Questions 9-16)
-
----
-
-### **9. Which CSS creates a flex container with centered items?**
-
-A)
-```css
-.container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+const router = express.Router();
+router.get('/profile', handler);
+app.use('/api/users', router);
+11. Using the mysql2/promise driver, which query is immune to SQL injection? (MySQL)
+A) const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+B) const [rows] = await db.query(`SELECT * FROM users WHERE email = '${email}'`);
+C) const [rows] = await db.query('SELECT * FROM users WHERE email = ' + email);
+D) const [rows] = await db.query('SELECT * FROM users WHERE email = email', email);
+12. Which statement is valid MySQL for a table whose primary key is generated automatically? (MySQL)
+A) CREATE TABLE users (id INT IDENTITY(1,1) PRIMARY KEY, name VARCHAR(100));
+B) CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, name VARCHAR(100));
+C) CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100));
+D) CREATE TABLE users (id INT INCREMENT KEY, name VARCHAR(100));
+13. Which query returns each order's id together with the name of the customer who placed it? (MySQL)
+A) SELECT o.id, c.name FROM orders o LINK customers c ON o.customer_id = c.id;
+B) SELECT o.id, c.name FROM orders, customers MATCH customer_id;
+C) SELECT o.id, c.name FROM orders o INNER JOIN customers c USING ON id;
+D) SELECT o.id, c.name FROM orders o INNER JOIN customers c ON o.customer_id = c.id;
+14. Which shell command returns only the name of products priced above 100, excluding _id? (MongoDB)
+A) db.products.find({ price: > 100 }, { name: 1 })
+B) db.products.find({ price: { $gt: 100 } }, { name: 1, _id: 0 })
+C) db.products.find({ $gt: { price: 100 } }, { name: true })
+D) db.products.select({ price: { $gt: 100 } }).only('name')
+15. Which schema field declares a reference that Post.find().populate('author') can resolve? (Mongoose)
+A) author: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+B) author: { type: 'User' }
+C) author: { foreignKey: 'User' }
+D) author: mongoose.populate('User')
+Section B: Coding logic (Questions 16–45)
+Trace each snippet precisely and determine its output, its behaviour, or the root cause of its defect.
+16. A developer places the following button inside <form action="/save">. What transpires when it is clicked? (HTML)
+<button onclick="validate()">Check</button>
+A) Only validate() runs; nothing else happens.
+B) The form is submitted, but validate() never executes.
+C) validate() runs and the form is then submitted, because a button inside a form defaults to type="submit".
+D) The browser raises an error because the button lacks a type attribute.
+17. The user clicks Save without altering anything. Which URL does the browser request? (HTML)
+<form action="/save" method="GET">
+  <input type="checkbox" name="tags" value="js">
+  <input type="checkbox" name="tags" value="css" checked>
+  <button>Save</button>
+</form>
+A) /save?tags=css
+B) /save?tags=js&tags=css
+C) /save?tags=false&tags=css
+D) /save?tags=[css]
+18. Which fields does the server receive when this form is submitted? (HTML)
+<form action="/profile" method="POST">
+  <input name="username" value="ali" readonly>
+  <input name="email" value="ali@mail.com" disabled>
+  <button type="submit">Update</button>
+</form>
+A) Both username and email
+B) email only
+C) Neither field
+D) username only
+19. What colour is the link rendered in? (CSS)
+<nav id="nav" class="menu"><a class="link" href="#">Home</a></nav>
+.menu a.link { color: blue; }
+#nav a       { color: red; }
+a.link       { color: green; }
+A) Blue
+B) Red
+C) Green
+D) The browser's default link colour
+20. What is the rendered width of .card, measured from the outer edge of its left border to the outer edge of its right border? (CSS)
+.card {
+  box-sizing: content-box;
+  width: 200px;
+  padding: 20px;
+  border: 5px solid #333;
+  margin: 10px;
 }
-```
-
-B)
-```css
-.container {
-  flex: true;
-  center: both;
-}
-```
-
-C)
-```css
-.container {
-  display: flexbox;
-  align: center;
-}
-```
-
-D)
-```css
-.container {
-  flex-display: center;
-}
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **10. Which CSS creates a responsive grid with auto-fit columns?**
-
-A)
-```css
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-```
-
-B)
-```css
-.grid {
-  display: flex;
-  columns: auto;
-}
-```
-
-C)
-```css
-.grid {
-  grid: auto-fit;
-}
-```
-
-D)
-```css
-.grid {
-  display: grid;
-  auto-columns: 300px;
-}
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **11. Which CSS property creates rounded corners?**
-
-A)
-```css
-border-radius: 10px;
-```
-
-B)
-```css
-corner-radius: 10px;
-```
-
-C)
-```css
-rounded-corner: 10px;
-```
-
-D)
-```css
-border-round: 10px;
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **12. Which CSS creates a smooth color transition on hover?**
-
-A)
-```css
-.button {
-  transition: color 0.3s;
-}
-.button:hover {
-  color: blue;
-}
-```
-
-B)
-```css
-.button {
-  animate: color 0.3s;
-}
-```
-
-C)
-```css
-.button:hover {
-  color: blue smooth;
-}
-```
-
-D)
-```css
-.button {
-  smooth-transition: true;
-}
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **13. Which CSS creates a sticky navigation bar?**
-
-A)
-```css
-nav {
-  position: fixed;
-  top: 0;
-}
-```
-
-B)
-```css
-nav {
-  position: sticky;
-  top: 0;
-}
-```
-
-C)
-```css
-nav {
-  stick-top: true;
-}
-```
-
-D)
-```css
-nav {
-  float: sticky;
-}
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **14. What does `box-sizing: border-box;` do?**
-
-A) Adds a border to the box
-B) Includes padding and border in the element's total width/height
-C) Creates a box shadow
-D) Sets the border style
-
-✅ **Correct Answer:** B
-
----
-
-### **15. Which CSS creates a linear gradient background?**
-
-A)
-```css
-background: linear-gradient(135deg, #1a2a6c, #b21f1f);
-```
-
-B)
-```css
-background: gradient(#1a2a6c, #b21f1f);
-```
-
-C)
-```css
-background-gradient: linear 135deg;
-```
-
-D)
-```css
-gradient-background: #1a2a6c to #b21f1f;
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **16. Which media query targets mobile devices (max-width 768px)?**
-
-A)
-```css
-@media (max-width: 768px) {
-  /* styles */
-}
-```
-
-B)
-```css
-@mobile (width: 768px) {
-  /* styles */
-}
-```
-
-C)
-```css
-@screen mobile {
-  /* styles */
-}
-```
-
-D)
-```css
-@media mobile-size {
-  /* styles */
-}
-```
-
-✅ **Correct Answer:** A
-
----
-
-# ⚛️ SECTION C: REACT.JS (Questions 17-26)
-
----
-
-### **17. Which is the CORRECT way to import useState?**
-
-A)
-```js
-import useState from 'react';
-```
-
-B)
-```js
-import { useState } from 'react';
-```
-
-C)
-```js
-import React.useState;
-```
-
-D)
-```js
-const useState = require('react');
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **18. Which code correctly initializes state with useState?**
-
-A)
-```js
+A) 200px
+B) 225px
+C) 250px
+D) 270px
+21. Two empty block-level siblings sit in normal flow. What is the vertical distance between them? (CSS)
+.a { margin-bottom: 30px; }
+.b { margin-top: 20px; }
+A) 30px
+B) 50px
+C) 20px
+D) 10px
+22. The items have no padding, borders or gap, and their content is narrower than their share. What is the width of .two? (CSS)
+.row   { display: flex; width: 600px; }
+.one   { flex: 1; }
+.two   { flex: 2; }
+.three { flex: 1; }
+A) 200px
+B) 240px
+C) 400px
+D) 300px
+23. count starts at 0. What is its value after one click? (React)
 const [count, setCount] = useState(0);
-```
 
-B)
-```js
-const count = useState(0);
-```
-
-C)
-```js
-useState(count = 0);
-```
-
-D)
-```js
-const [count] = new useState(0);
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **19. Which is the CORRECT React functional component?**
-
-A)
-```js
-function Welcome() {
-  <h1>Hello</h1>
+function handleClick() {
+  setCount(count + 1);
+  setCount(count + 1);
+  setCount(count + 1);
 }
-```
-
-B)
-```js
-function Welcome() {
-  return <h1>Hello</h1>;
+A) 3
+B) 1
+C) 0
+D) React throws an error for repeated updates
+24. count starts at 0. What is its value after one click? (React)
+function handleClick() {
+  setCount(c => c + 1);
+  setCount(c => c + 1);
+  setCount(c => c + 1);
 }
-```
+A) 1
+B) 0
+C) 3
+D) 6
+25. What does rename() log to the console? (React)
+const [name, setName] = useState('Ali');
 
-C)
-```js
-component Welcome() {
-  return <h1>Hello</h1>;
+function rename() {
+  setName('Hodan');
+  console.log(name);
 }
-```
+A) Ali
+B) Hodan
+C) undefined
+D) Ali, then Hodan
+26. What is the consequence of this effect? (React)
+const [items, setItems] = useState([]);
 
-D)
-```js
-const Welcome = <h1>Hello</h1>;
-```
+useEffect(() => {
+  setItems([...items, 1]);
+}, [items]);
+A) The effect runs once and items becomes [1].
+B) The effect runs exactly twice.
+C) The code fails to compile.
+D) An infinite render loop, because every update produces a new array reference that re-triggers the effect.
+27. count equals 0. What does the component render? (React)
+return <div>{count && <p>You have {count} items</p>}</div>;
+A) Nothing inside the div
+B) The character 0
+C) You have 0 items
+D) It throws a rendering error
+28. What happens when add() is invoked? (React)
+const [items, setItems] = useState([1, 2, 3]);
 
-✅ **Correct Answer:** B
-
----
-
-### **20. Which code correctly handles button click in React?**
-
-A)
-```js
-<button onClick={handleClick()}>Click</button>
-```
-
-B)
-```js
-<button onClick={handleClick}>Click</button>
-```
-
-C)
-```js
-<button click={handleClick}>Click</button>
-```
-
-D)
-```js
-<button onPress={handleClick}>Click</button>
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **21. Which code correctly handles input change in React?**
-
-A)
-```js
-<input value={name} onChange={(e) => setName(e.target.value)} />
-```
-
-B)
-```js
-<input value={name} change={setName} />
-```
-
-C)
-```js
-<input model={name} />
-```
-
-D)
-```js
-<input bind={name} />
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **22. Which code correctly renders a list with key?**
-
-A)
-```js
-items.map(item => <li>{item.name}</li>)
-```
-
-B)
-```js
-items.map(item => <li key={item.id}>{item.name}</li>)
-```
-
-C)
-```js
-items.forEach(item => <li>{item.name}</li>)
-```
-
-D)
-```js
-items.map(item => <li id={item.id}>{item.name}</li>)
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **23. Which code prevents default form submission in React?**
-
-A)
-```js
-function handleSubmit(e) {
-  e.preventDefault();
-  // form logic
+function add() {
+  items.push(4);
+  setItems(items);
 }
-```
-
-B)
-```js
-function handleSubmit(e) {
-  e.stopSubmit();
-  // form logic
+A) The component re-renders and displays four items.
+B) React throws an error because state was mutated.
+C) The component does not re-render, because the same array reference is passed and React's Object.is comparison detects no change.
+D) The component re-renders twice.
+29. The prop id changes from 1 to 2. What is logged as a result of that change? (React)
+useEffect(() => {
+  console.log('effect', id);
+  return () => console.log('cleanup', id);
+}, [id]);
+A) cleanup 1, then effect 2
+B) effect 2, then cleanup 1
+C) cleanup 2, then effect 2
+D) Only effect 2
+30. Run as a CommonJS script (node app.js), in what order are the letters printed? (Node.js)
+console.log('A');
+setTimeout(() => console.log('B'), 0);
+Promise.resolve().then(() => console.log('C'));
+process.nextTick(() => console.log('D'));
+console.log('E');
+A) A B C D E
+B) A E B C D
+C) A E C D B
+D) A E D C B
+31. What is the outcome of running this script? (Node.js)
+async function load() {
+  throw new Error('failed');
 }
-```
 
-C)
-```js
-function handleSubmit() {
-  prevent.default();
-  // form logic
+try {
+  load();
+} catch (e) {
+  console.log('caught');
 }
-```
+console.log('done');
+A) caught, then done
+B) done is printed, and the rejection is unhandled, so Node reports it and terminates the process
+C) caught only
+D) Nothing is printed
+32. What does app.js print? (Node.js)
+// counter.js
+let count = 0;
+module.exports = { inc: () => ++count };
 
-D)
-```js
-<form nosubmit={true}>
-```
+// app.js
+const a = require('./counter');
+const b = require('./counter');
+a.inc();
+console.log(b.inc());
+A) 1
+B) 0
+C) 2
+D) NaN
+33. What is printed? (Node.js)
+const results = [1, 2, 3].map(async n => n * 2);
+console.log(results);
+A) [ Promise { 2 }, Promise { 4 }, Promise { 6 } ]
+B) [ 2, 4, 6 ]
+C) undefined
+D) Promise { [ 2, 4, 6 ] }
+34. What is printed? (Node.js)
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+A) 0 1 2
+B) 0 0 0
+C) 2 2 2
+D) 3 3 3
+35. What does GET /user return? (Express)
+app.get('/user', (req, res) => res.send('A'));
+app.get('/user', (req, res) => res.send('B'));
+A) B
+B) A
+C) AB
+D) A startup error for the duplicate route
+36. A client requests GET /. What happens? (Express)
+app.use((req, res, next) => {
+  console.log('log');
+});
 
-✅ **Correct Answer:** A
-
----
-
-### **24. Which imports React Router components correctly?**
-
-A)
-```js
-import { Router, Route, Link } from 'react-router';
-```
-
-B)
-```js
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-```
-
-C)
-```js
-import Router from 'react-router-dom';
-```
-
-D)
-```js
-const { Route, Link } = require('react-router');
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **25. Which code correctly creates a route in React Router?**
-
-A)
-```js
-<Route path="/about" element={<About />} />
-```
-
-B)
-```js
-<Route url="/about" component={About} />
-```
-
-C)
-```js
-<Path="/about"><About /></Path>
-```
-
-D)
-```js
-<Route to="/about" render={About} />
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **26. Which code correctly handles checkbox in React?**
-
-A)
-```js
-<input type="checkbox" 
-  checked={agree} 
-  onChange={(e) => setAgree(e.target.checked)} />
-```
-
-B)
-```js
-<input type="checkbox" 
-  value={agree} 
-  onChange={(e) => setAgree(e.target.value)} />
-```
-
-C)
-```js
-<input type="checkbox" 
-  model={agree} />
-```
-
-D)
-```js
-<input type="checkbox" 
-  bind={agree} />
-```
-
-✅ **Correct Answer:** A
-
----
-
-# 🟢 SECTION D: NODE.JS & EXPRESS (Questions 27-33)
-
----
-
-### **27. Which code correctly creates an Express server?**
-
-A)
-```js
+app.get('/', (req, res) => res.send('Home'));
+A) Home is sent after log is printed.
+B) log is printed and Express sends a 404.
+C) log is printed and the request hangs until the client times out, because next() is never called.
+D) Express calls next() automatically after the middleware returns.
+37. What does GET /users/new return? (Express)
+app.get('/users/:id', (req, res) => res.send(`User ${req.params.id}`));
+app.get('/users/new', (req, res) => res.send('New user form'));
+A) User new
+B) New user form
+C) 404 Not Found
+D) Both responses, concatenated
+38. A client posts {"user":"ali"} with Content-Type: application/json. What is logged? (Express)
 const app = express();
-app.start(3000);
-```
 
-B)
-```js
-const express = require('express');
-const app = express();
-app.listen(3000);
-```
-
-C)
-```js
-express.createServer(3000);
-```
-
-D)
-```js
-const app = new express();
-app.run(3000);
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **28. Which middleware parses JSON request bodies?**
-
-A)
-```js
-app.use(json());
-```
-
-B)
-```js
-app.use(express.json());
-```
-
-C)
-```js
-app.use(bodyParser());
-```
-
-D)
-```js
-app.parse(json);
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **29. Which code correctly defines a GET route?**
-
-A)
-```js
-app.get('/users', (req, res) => {
-  res.send("Users List");
-});
-```
-
-B)
-```js
-app.route('/users', function(req, res) {
-  res.send("Users List");
-});
-```
-
-C)
-```js
-get('/users', res.send("Users List"));
-```
-
-D)
-```js
-app.fetch('/users', res);
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **30. Which code correctly handles POST request?**
-
-A)
-```js
-app.post('/user', (req, res) => {
+app.post('/login', (req, res) => {
   console.log(req.body);
-  res.send("Created");
+  res.sendStatus(200);
 });
-```
-
-B)
-```js
-app.get('/user', (req, res) => {
-  console.log(req.body);
-});
-```
-
-C)
-```js
-app.create('/user', req.body);
-```
-
-D)
-```js
-post('/user', res.send("Created"));
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **31. Which code correctly sends JSON response?**
-
-A)
-```js
-res.sendJSON({ name: "Ali" });
-```
-
-B)
-```js
-res.json({ name: "Ali" });
-```
-
-C)
-```js
-res.write({ name: "Ali" });
-```
-
-D)
-```js
-res.toJSON({ name: "Ali" });
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **32. Which code correctly accesses URL parameters (/user/:id)?**
-
-A)
-```js
-app.get('/user/:id', (req, res) => {
-  const id = req.params.id;
-  res.send(id);
-});
-```
-
-B)
-```js
-app.get('/user/:id', (req, res) => {
-  const id = req.query.id;
-  res.send(id);
-});
-```
-
-C)
-```js
-app.get('/user/:id', (req, res) => {
-  const id = req.body.id;
-  res.send(id);
-});
-```
-
-D)
-```js
-app.get('/user/:id', (req, res) => {
-  const id = req.id;
-  res.send(id);
-});
-```
-
-✅ **Correct Answer:** A
-
----
-
-### **33. Which code correctly accesses query parameters (?name=Ali)?**
-
-A)
-```js
-const name = req.params.name;
-```
-
-B)
-```js
-const name = req.query.name;
-```
-
-C)
-```js
-const name = req.body.name;
-```
-
-D)
-```js
-const name = req.url.name;
-```
-
-✅ **Correct Answer:** B
-
----
-
-# 🍃 SECTION E: MONGODB & MONGOOSE (Questions 34-40)
-
----
-
-### **34. Which code correctly connects to MongoDB?**
-
-A)
-```js
-mongoose.open('localhost/mydb');
-```
-
-B)
-```js
-mongoose.connect('mongodb://localhost:27017/mydb');
-```
-
-C)
-```js
-mongo.connect('mydb');
-```
-
-D)
-```js
-db.connect('mongodb://mydb');
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **35. Which code correctly defines a Mongoose schema?**
-
-A)
-```js
-const User = {
-  name: String,
-  email: String
-};
-```
-
-B)
-```js
-const UserSchema = new mongoose.Schema({
-  name: String,
-  email: String
-});
-```
-
-C)
-```js
-mongoose.schema('User', { name: String });
-```
-
-D)
-```js
-const UserSchema = Schema({
-  name: String
-});
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **36. Which code correctly creates a Mongoose model?**
-
-A)
-```js
-new UserSchema('User');
-```
-
-B)
-```js
-mongoose.create('User', UserSchema);
-```
-
-C)
-```js
-const User = mongoose.model('User', UserSchema);
-```
-
-D)
-```js
-User.model(UserSchema);
-```
-
-✅ **Correct Answer:** C
-
----
-
-### **37. Which code correctly saves a new document?**
-
-A)
-```js
-User.insert(data);
-```
-
-B)
-```js
-User.create(data);
-```
-
-C)
-```js
-const user = new User(data);
-user.save();
-```
-
-D)
-```js
-User.store(data);
-```
-
-✅ **Correct Answer:** C
-
----
-
-### **38. Which code correctly fetches all documents?**
-
-A)
-```js
-User.findAll();
-```
-
-B)
-```js
-User.get();
-```
-
-C)
-```js
-User.find();
-```
-
-D)
-```js
-User.select();
-```
-
-✅ **Correct Answer:** C
-
----
-
-### **39. Which code correctly updates a document by ID?**
-
-A)
-```js
-User.update(id, data);
-```
-
-B)
-```js
-User.findByIdAndUpdate(id, data);
-```
-
-C)
-```js
-User.modify(id, data);
-```
-
-D)
-```js
-User.change(id, data);
-```
-
-✅ **Correct Answer:** B
-
----
-
-### **40. Which code correctly deletes a document by ID?**
-
-A)
-```js
-User.remove(id);
-```
-
-B)
-```js
-User.delete(id);
-```
-
-C)
-```js
-User.findByIdAndDelete(id);
-```
-
-D)
-```js
-User.drop(id);
-```
-
-✅ **Correct Answer:** C
-
----
-
-## 📊 ANSWER KEY
-
-| Q# | Answer | Q# | Answer | Q# | Answer | Q# | Answer |
-|----|--------|----|---------|----|--------|----|---------| 
-| 1  | B      | 11 | A       | 21 | A      | 31 | B       |
-| 2  | C      | 12 | A       | 22 | B      | 32 | A       |
-| 3  | B      | 13 | B       | 23 | A      | 33 | B       |
-| 4  | B      | 14 | B       | 24 | B      | 34 | B       |
-| 5  | C      | 15 | A       | 25 | A      | 35 | B       |
-| 6  | B      | 16 | A       | 26 | A      | 36 | C       |
-| 7  | B      | 17 | B       | 27 | B      | 37 | C       |
-| 8  | C      | 18 | A       | 28 | B      | 38 | C       |
-| 9  | A      | 19 | B       | 29 | A      | 39 | B       |
-| 10 | A      | 20 | B       | 30 | A      | 40 | C       |
-
----
-
-## 📈 GRADING SCALE
-
-- **36-40 correct:** Excellent (90-100%)
-- **32-35 correct:** Very Good (80-89%)
-- **28-31 correct:** Good (70-79%)
-- **24-27 correct:** Pass (60-69%)
-- **Below 24:** Needs Improvement
-
----
-
-## 📝 TOPICS COVERED
-
-✅ **HTML5:** Semantic elements, forms, input types, audio/video, attributes
-✅ **CSS3:** Flexbox, Grid, positioning, transitions, media queries, gradients
-✅ **React.js:** Components, useState, event handling, forms, React Router, lists
-✅ **Node.js & Express:** Server setup, routing, middleware, req/res objects
-✅ **MongoDB:** Mongoose connection, schemas, models, CRUD operations
-
----
-
-**Good Luck! 🚀**
-
-*Telesom Academy - Building Future Full Stack Developers*
+A) { user: 'ali' }
+B) The raw string {"user":"ali"}
+C) {}
+D) undefined
+39. The email column of users holds the values 'a@x.com', NULL, 'b@x.com', NULL. What does this query return? (MySQL)
+SELECT COUNT(*), COUNT(email) FROM users;
+A) 4, 4
+B) 4, 2
+C) 2, 2
+D) 2, 4
+40. Given the data below, what does the query return? (MySQL)
+-- customers: (1, 'Ali'), (2, 'Hodan'), (3, 'Omar')
+-- orders:    (id, customer_id) = (10, 1), (11, 1), (12, 3)
+
+SELECT c.name, COUNT(o.id) AS orders
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+GROUP BY c.id, c.name;
+A) Ali 2, Omar 1
+B) Ali 2, Hodan 1, Omar 1
+C) Ali 2, Hodan 0, Omar 1
+D) Ali 3, Hodan 0, Omar 1
+41. Why does this query fail? (MySQL)
+SELECT department, AVG(salary)
+FROM employees
+WHERE AVG(salary) > 5000
+GROUP BY department;
+A) Aggregate functions cannot appear in WHERE; the condition must be expressed with HAVING after GROUP BY.
+B) AVG is not a valid MySQL function.
+C) GROUP BY must precede FROM.
+D) It does not fail; it returns departments whose average exceeds 5000.
+42. Several users have no phone number stored (NULL). What does this query return? (MySQL)
+SELECT * FROM users WHERE phone = NULL;
+A) All users without a phone number
+B) All users
+C) A syntax error
+D) No rows, because any comparison with NULL evaluates to UNKNOWN; IS NULL is required
+43. The collection holds { _id: 1, name: "Ali", age: 25, city: "Hargeisa" }. What is the document after this command? (MongoDB)
+db.users.replaceOne({ name: "Ali" }, { age: 30 });
+A) { _id: 1, name: "Ali", age: 30, city: "Hargeisa" }
+B) { _id: 1, age: 30 }
+C) { age: 30 } with a newly generated _id
+D) The command throws because $set is missing
+44. The stored user's name is Ali. What is logged? (Mongoose)
+const user = await User.findByIdAndUpdate(id, { name: 'Hodan' });
+console.log(user.name);
+A) Hodan
+B) undefined
+C) Ali
+D) null
+45. What does this aggregation return? (MongoDB)
+// orders: { status: 'paid', amount: 100 }, { status: 'paid', amount: 50 }, { status: 'pending', amount: 70 }
+
+db.orders.aggregate([
+  { $match: { status: 'paid' } },
+  { $group: { _id: null, total: { $sum: '$amount' } } }
+]);
+A) [ { _id: null, total: 150 } ]
+B) [ { _id: null, total: 220 } ]
+C) [ { _id: 'paid', total: 150 } ]
+D) 150
+Section C: Theory and concepts (Questions 46–65)
+Select the statement that is most precise and complete.
+46. Which statement most accurately articulates the principal rationale for employing semantic elements such as <article>, <nav> and <main>? (HTML)
+A) They render faster than <div> elements because browsers optimise them specifically.
+B) They apply default visual styling, obviating the need for CSS.
+C) They are mandatory; documents lacking them fail HTML5 validation.
+D) They convey the structural meaning of content to assistive technologies, search engines and fellow developers, independently of its presentation.
+47. Which statement correctly differentiates the defer and async attributes on an external <script>? (HTML)
+A) Both attributes halt HTML parsing until the script has finished executing.
+B) defer preserves the relative order of scripts and executes them once parsing has completed, whereas async executes each script as soon as it is fetched, with no guarantee of order.
+C) async guarantees execution order, whereas defer does not.
+D) defer applies only to inline scripts, whereas async applies only to external ones.
+48. Two author-stylesheet declarations target the same element and property, possess identical specificity, and neither is marked !important. Which factor adjudicates the conflict? (CSS)
+A) The declaration appearing later in the source order prevails.
+B) The declaration appearing earlier in the source order prevails.
+C) The browser computes an average of the two values.
+D) The declaration with the longer selector prevails.
+49. Which statement correctly contrasts the rem and em units? (CSS)
+A) Both units are invariably relative to the width of the viewport.
+B) em resolves against the root element, whereas rem resolves against the parent element.
+C) rem resolves against the root element's font size, whereas em resolves against the element's own font size (its parent's when used for font-size), so nested em values compound.
+D) rem is an absolute unit equal to 16 pixels in every context.
+50. Which statement best characterises the conceptual distinction between Flexbox and CSS Grid? (CSS)
+A) Grid has been deprecated in favour of Flexbox.
+B) Flexbox distributes items along a single axis, whereas Grid governs rows and columns simultaneously in two dimensions.
+C) Flexbox supports only horizontal layouts, whereas Grid supports only vertical ones.
+D) They are interchangeable aliases with identical behaviour.
+51. Which description of React's reconciliation process is accurate? (React)
+A) React rebuilds the entire real DOM whenever any state changes.
+B) React writes directly to the DOM and forgoes comparison in the interest of performance.
+C) The Virtual DOM is a native browser API that supersedes the real DOM.
+D) React diffs the newly rendered element tree against the previous one and commits only the minimal set of mutations to the real DOM.
+52. What is the purpose of the key prop, and why is an array index an imprudent key for a list that can be reordered? (React)
+A) Keys give each element a stable identity across renders; an index shifts when items move, so React may associate state with the wrong item.
+B) Keys apply a unique CSS class to each item; an index produces duplicate classes.
+C) Keys make list items accessible to screen readers; an index is not announced.
+D) Keys accelerate Array.prototype.map(); an index slows it down.
+53. Which statement correctly distinguishes controlled from uncontrolled form components? (React)
+A) Controlled components cannot accept user input.
+B) Uncontrolled components can be rendered only on the server.
+C) In a controlled component, React state is the single source of truth for the input's value; in an uncontrolled component, the DOM retains the value, which is read through a ref when required.
+D) The distinction concerns whether the component is written as a class or as a function.
+54. Two sibling components must reflect the same mutable data. What is the idiomatic React remedy? (React)
+A) Duplicate the state in each sibling and synchronise the copies with useEffect.
+B) Lift the state to their nearest common ancestor and pass the value and its updater down as props.
+C) Store the data in a module-level variable outside React.
+D) Have one sibling mutate the other's props directly.
+55. How does Node.js sustain many concurrent connections despite executing JavaScript on a single thread? (Node.js)
+A) It spawns a new operating-system thread for every incoming request.
+B) It executes JavaScript across all CPU cores in parallel by default.
+C) It blocks on every I/O call and compensates with fast hardware.
+D) It delegates I/O to the operating system and libuv's thread pool, and the event loop resumes the corresponding callbacks once those operations complete.
+56. For which workload is a plain Node.js process, without worker threads, least suited? (Node.js)
+A) Synchronous, CPU-intensive computation such as image processing on the main thread, which blocks the event loop
+B) Real-time chat over WebSockets
+C) REST APIs that chiefly relay database queries
+D) Streaming large files to clients
+57. Which statement correctly distinguishes dependencies from devDependencies in package.json? (Node.js)
+A) devDependencies are installed globally, whereas dependencies are installed locally.
+B) There is no functional difference between them.
+C) dependencies are required at runtime, whereas devDependencies (such as nodemon or a test framework) are needed only during development and are skipped by npm install --omit=dev.
+D) devDependencies are automatically bundled into the production build.
+58. Which definition of Express middleware is most precise? (Express)
+A) A database layer interposed between Express and MongoDB
+B) A function with access to req, res and next that may execute code, modify the request or response, terminate the request–response cycle, or pass control onward by calling next()
+C) A template engine that renders HTML views
+D) A configuration file that Express reads at startup
+59. An operation is idempotent when performing it repeatedly yields the same server state as performing it once. Which HTTP method is, by specification, not idempotent? (Express / REST)
+A) GET
+B) PUT
+C) DELETE
+D) POST
+60. A bank transfer debits one account and credits another within a transaction. Which ACID property guarantees that the debit is never persisted without its corresponding credit? (MySQL)
+A) Atomicity
+B) Consistency
+C) Isolation
+D) Durability
+61. The table orders(order_id, customer_id, customer_city, total) stores customer_city, which depends on customer_id rather than on order_id. Which normal form does this design violate? (MySQL)
+A) First normal form, because it contains repeating groups
+B) Second normal form, because its primary key is composite
+C) Third normal form, because a non-key attribute depends transitively on the primary key through another non-key attribute
+D) None; the design is fully normalised
+62. Which statement most accurately describes the trade-off of adding an index to a MySQL column? (MySQL)
+A) Indexes accelerate every operation at no cost.
+B) Indexes speed up lookups, joins and sorting on the indexed column, at the expense of additional storage and slower INSERT, UPDATE and DELETE operations.
+C) Every column must be indexed for queries to succeed.
+D) Indexes slow down SELECT queries but speed up writes.
+63. When modelling related data in MongoDB, when is embedding preferable to referencing? (MongoDB)
+A) Always, because MongoDB does not support references.
+B) Never, because embedding violates BSON rules.
+C) Only when the embedded data exceeds 16 MB.
+D) When the related data is read together with its parent and is bounded in size (one-to-few); referencing suits data that is unbounded, shared, or updated independently.
+64. Which description of MongoDB's default ObjectId is accurate? (MongoDB)
+A) A 12-byte value comprising a 4-byte timestamp, a 5-byte random value and a 3-byte incrementing counter, which makes it approximately sortable by creation time
+B) An auto-incrementing integer equivalent to MySQL's AUTO_INCREMENT
+C) A UUID version 4 string generated by the client
+D) A hash of the document's contents
+65. Which statement most judiciously distinguishes MySQL from MongoDB? (MySQL / MongoDB)
+A) MongoDB supports no transactions whatsoever.
+B) MySQL is incapable of storing JSON data.
+C) MySQL enforces a predefined relational schema of tables, foreign keys and joins, whereas MongoDB stores schema-flexible BSON documents and is designed to scale horizontally through native sharding.
+D) They are interchangeable and differ only in query syntax.
+Answer key (for examiners)
+Remove this section before printing student copies.
+Q
+Answer
+Topic
+Rationale
+1
+B
+HTML
+for must match the input's id.
+2
+C
+HTML
+loading="lazy" is the native lazy-loading attribute.
+3
+A
+CSS
+grid-area assigns an item to a named area.
+4
+B
+CSS
+Custom properties are read with var().
+5
+B
+React
+An empty dependency array runs the effect once after mount.
+6
+D
+React
+useRef exposes the DOM node on .current.
+7
+A
+React
+useContext takes the context object, not a string.
+8
+B
+Node.js
+Reassigning exports breaks the link to module.exports.
+9
+C
+Express
+Error handlers take exactly four arguments.
+10
+D
+Express
+app.use mounts a router at a path prefix.
+11
+A
+MySQL
+? placeholders send values separately from the SQL.
+12
+C
+MySQL
+AUTO_INCREMENT is MySQL syntax; A is SQL Server, B is SQLite.
+13
+D
+MySQL
+INNER JOIN … ON with the matching keys.
+14
+B
+MongoDB
+$gt operator plus a projection that excludes _id.
+15
+A
+Mongoose
+populate needs an ObjectId with ref.
+16
+C
+HTML
+A button's default type inside a form is submit.
+17
+A
+HTML
+Unchecked boxes are not submitted.
+18
+D
+HTML
+Disabled fields are excluded; read-only fields are sent.
+19
+B
+CSS
+The ID selector (1,0,1) beats (0,2,1) and (0,1,1).
+20
+C
+CSS
+200 + 2×20 padding + 2×5 border = 250px.
+21
+A
+CSS
+Adjacent vertical margins collapse to the larger value.
+22
+D
+CSS
+flex: n sets basis 0; 600 × 2/4 = 300px.
+23
+B
+React
+All three calls read the same stale count of 0.
+24
+C
+React
+Updater functions queue against the latest value.
+25
+A
+React
+State updates apply on the next render, not immediately.
+26
+D
+React
+The effect updates its own dependency on every run.
+27
+B
+React
+0 && … evaluates to 0, which React renders.
+28
+C
+React
+Same reference, so React skips the update.
+29
+A
+React
+The previous cleanup runs with the old value before the new effect.
+30
+D
+Node.js
+Sync code, then nextTick, then promises, then timers.
+31
+B
+Node.js
+try/catch cannot catch an un-awaited rejection.
+32
+C
+Node.js
+require caches modules, so both share one counter.
+33
+A
+Node.js
+Async callbacks return promises.
+34
+D
+Node.js
+var is function-scoped; the loop ends at 3 before timers fire.
+35
+B
+Express
+The first matching handler ends the response.
+36
+C
+Express
+Without next() or a response, the request stalls.
+37
+A
+Express
+/users/:id matches first, with id = "new".
+38
+D
+Express
+No express.json(), so req.body is never set.
+39
+B
+MySQL
+COUNT(column) ignores NULL.
+40
+C
+MySQL
+LEFT JOIN keeps Hodan; COUNT(o.id) counts 0.
+41
+A
+MySQL
+Filter aggregates with HAVING.
+42
+D
+MySQL
+= NULL is never true; use IS NULL.
+43
+B
+MongoDB
+replaceOne replaces every field except _id.
+44
+C
+Mongoose
+It returns the original document unless { new: true } is set.
+45
+A
+MongoDB
+Only the paid orders are summed: 100 + 50.
+46
+D
+HTML
+Semantics serve meaning, not speed or styling.
+47
+B
+HTML
+defer keeps order; async does not.
+48
+A
+CSS
+Source order breaks the tie.
+49
+C
+CSS
+rem follows the root; em compounds.
+50
+B
+CSS
+One dimension versus two.
+51
+D
+React
+Diffing, then minimal DOM commits.
+52
+A
+React
+Stable identity; indexes shift on reorder.
+53
+C
+React
+React state versus DOM as the source of truth.
+54
+B
+React
+Lift state to the common parent.
+55
+D
+Node.js
+Non-blocking I/O via libuv and the event loop.
+56
+A
+Node.js
+CPU-bound work blocks the event loop.
+57
+C
+Node.js
+Runtime versus development-only packages.
+58
+B
+Express
+The middleware contract of req, res and next.
+59
+D
+REST
+Repeated POST requests can create duplicates.
+60
+A
+MySQL
+All or nothing.
+61
+C
+MySQL
+Transitive dependency breaks 3NF.
+62
+B
+MySQL
+Faster reads cost storage and write speed.
+63
+D
+MongoDB
+Embed bounded data that is read together.
+64
+A
+MongoDB
+Timestamp + random + counter, 12 bytes.
+65
+C
+MySQL / MongoDB
+Relational schema versus flexible, sharded documents.
+Grading scale (65 marks)
+Score
+Percentage
+Grade
+59–65
+90–100%
+Excellent
+52–58
+80–89%
+Very good
+46–51
+70–79%
+Good
+39–45
+60–69%
+Pass
+0–38
+Below 60%
+Needs improvement
