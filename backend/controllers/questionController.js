@@ -4,7 +4,7 @@ import pool from '../config/database.js';
 export const getAllQuestions = async (req, res) => {
   try {
     const [questions] = await pool.execute(
-      'SELECT id, question_number, section, question_text, option_a, option_b, option_c, option_d, points, time_limit FROM questions ORDER BY question_number ASC'
+      'SELECT id, question_number, section, question_text, code_snippet, option_a, option_b, option_c, option_d, code_options, points, time_limit FROM questions ORDER BY question_number ASC'
     );
 
     res.json({
@@ -27,7 +27,7 @@ export const getQuestionById = async (req, res) => {
     const { id } = req.params;
 
     const [questions] = await pool.execute(
-      'SELECT id, question_number, section, question_text, option_a, option_b, option_c, option_d, points, time_limit FROM questions WHERE id = ?',
+      'SELECT id, question_number, section, question_text, code_snippet, option_a, option_b, option_c, option_d, code_options, points, time_limit FROM questions WHERE id = ?',
       [id]
     );
 
@@ -57,7 +57,7 @@ export const getQuestionByNumber = async (req, res) => {
     const { number } = req.params;
 
     const [questions] = await pool.execute(
-      'SELECT id, question_number, section, question_text, option_a, option_b, option_c, option_d, points, time_limit FROM questions WHERE question_number = ?',
+      'SELECT id, question_number, section, question_text, code_snippet, option_a, option_b, option_c, option_d, code_options, points, time_limit FROM questions WHERE question_number = ?',
       [number]
     );
 
