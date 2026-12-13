@@ -1,24 +1,91 @@
+/* Login / Register: deep navy backdrop with a faint grid and glows in the exam's topic colours */
 .auth-container {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  background-color: #0b1020;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(79, 70, 229, 0.35), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  background-position: center top, center center, center center;
+}
+
+/* Two blurred colour glows that drift slowly behind the card */
+.auth-container::before,
+.auth-container::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.auth-container::before {
+  top: -160px;
+  left: -140px;
+  background: radial-gradient(circle, #0e7490 0%, #1d4ed8 60%, transparent 70%);
+  animation: auth-drift 18s ease-in-out infinite alternate;
+}
+
+.auth-container::after {
+  bottom: -180px;
+  right: -150px;
+  background: radial-gradient(circle, #7e22ce 0%, #c2410c 65%, transparent 72%);
+  animation: auth-drift 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes auth-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(60px, 40px) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-container::before,
+  .auth-container::after {
+    animation: none;
+  }
 }
 
 .auth-card {
-  background: white;
-  border-radius: 12px;
-  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 44px 40px 36px;
   width: 100%;
   max-width: 450px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Strip across the top in the exam topic colours */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #c2410c, #1d4ed8, #0e7490, #047857, #7e22ce);
 }
 
 .auth-card h2 {
-  color: #667eea;
-  margin-bottom: 10px;
+  color: #1e1b4b;
+  margin-bottom: 8px;
   font-size: 28px;
+  letter-spacing: -0.3px;
 }
 
 .subtitle {
@@ -157,4 +224,29 @@
   overflow: hidden !important;
   clip: rect(0 0 0 0) !important;
   border: 0 !important;
+}
+
+/* Refined inputs, button and links for the new login look */
+.form-group input {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.form-group input:focus {
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4);
+}
+
+.auth-link a {
+  color: #4f46e5;
 }
