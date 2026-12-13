@@ -1,0 +1,17 @@
+.profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9ecef;
+}
+
+.profile-avatar-initials {
+  background: #667eea;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}

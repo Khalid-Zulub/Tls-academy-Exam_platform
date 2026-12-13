@@ -1,0 +1,1202 @@
+# 📝 FULL STACK DEVELOPER - COMPREHENSIVE EXAM
+## Telesom Academy - Final Assessment
+
+**Student Name:** _______________________
+**Date:** _______________________
+**Duration:** 90 minutes
+**Total Questions:** 40
+
+---
+
+## Instructions:
+- Read each question carefully
+- Select ONLY ONE correct answer for each question
+- Mark your answer clearly
+- Each question carries equal marks
+
+---
+
+# 🎯 SECTION A: HTML5 (Questions 1-8)
+
+---
+
+### **1. Which is the CORRECT HTML5 semantic structure?**
+
+A)
+```html
+<div class="header">
+  <div class="nav">Navigation</div>
+</div>
+```
+
+B)
+```html
+<header>
+  <nav>Navigation</nav>
+</header>
+```
+
+C)
+```html
+<head>
+  <navigation>Navigation</navigation>
+</head>
+```
+
+D)
+```html
+<top>
+  <menu>Navigation</menu>
+</top>
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **2. Which HTML5 input type is used for email validation?**
+
+A)
+```html
+<input type="text" pattern="email">
+```
+
+B)
+```html
+<input type="mail">
+```
+
+C)
+```html
+<input type="email">
+```
+
+D)
+```html
+<input type="text" validate="email">
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **3. Which form element is used for multiple selections?**
+
+A)
+```html
+<select>
+  <option value="a">A</option>
+  <option value="b">B</option>
+</select>
+```
+
+B)
+```html
+<select multiple>
+  <option value="a">A</option>
+  <option value="b">B</option>
+</select>
+```
+
+C)
+```html
+<multiselect>
+  <option value="a">A</option>
+</multiselect>
+```
+
+D)
+```html
+<input type="checkbox-select">
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **4. Which tag creates an audio player in HTML5?**
+
+A)
+```html
+<sound src="audio.mp3"></sound>
+```
+
+B)
+```html
+<audio controls>
+  <source src="audio.mp3" type="audio/mpeg">
+</audio>
+```
+
+C)
+```html
+<music src="audio.mp3"></music>
+```
+
+D)
+```html
+<media type="audio" src="audio.mp3"></media>
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **5. Which is the correct video tag with controls?**
+
+A)
+```html
+<video src="movie.mp4" />
+```
+
+B)
+```html
+<vid controls>
+  <source src="movie.mp4">
+</vid>
+```
+
+C)
+```html
+<video controls>
+  <source src="movie.mp4" type="video/mp4">
+</video>
+```
+
+D)
+```html
+<media-player src="movie.mp4"></media-player>
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **6. What is the purpose of the `required` attribute?**
+
+A) Makes the field optional
+B) Makes the field mandatory before form submission
+C) Adds red border to input
+D) Validates email format
+
+✅ **Correct Answer:** B
+
+---
+
+### **7. Which HTML5 element represents a footer section?**
+
+A) `<bottom>`
+B) `<footer>`
+C) `<end>`
+D) `<footersection>`
+
+✅ **Correct Answer:** B
+
+---
+
+### **8. Which attribute makes a text input accept only numbers?**
+
+A)
+```html
+<input type="text" pattern="number">
+```
+
+B)
+```html
+<input type="num">
+```
+
+C)
+```html
+<input type="number">
+```
+
+D)
+```html
+<input type="text" validate="numeric">
+```
+
+✅ **Correct Answer:** C
+
+---
+
+# 🎨 SECTION B: CSS3 (Questions 9-16)
+
+---
+
+### **9. Which CSS creates a flex container with centered items?**
+
+A)
+```css
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+```
+
+B)
+```css
+.container {
+  flex: true;
+  center: both;
+}
+```
+
+C)
+```css
+.container {
+  display: flexbox;
+  align: center;
+}
+```
+
+D)
+```css
+.container {
+  flex-display: center;
+}
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **10. Which CSS creates a responsive grid with auto-fit columns?**
+
+A)
+```css
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+```
+
+B)
+```css
+.grid {
+  display: flex;
+  columns: auto;
+}
+```
+
+C)
+```css
+.grid {
+  grid: auto-fit;
+}
+```
+
+D)
+```css
+.grid {
+  display: grid;
+  auto-columns: 300px;
+}
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **11. Which CSS property creates rounded corners?**
+
+A)
+```css
+border-radius: 10px;
+```
+
+B)
+```css
+corner-radius: 10px;
+```
+
+C)
+```css
+rounded-corner: 10px;
+```
+
+D)
+```css
+border-round: 10px;
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **12. Which CSS creates a smooth color transition on hover?**
+
+A)
+```css
+.button {
+  transition: color 0.3s;
+}
+.button:hover {
+  color: blue;
+}
+```
+
+B)
+```css
+.button {
+  animate: color 0.3s;
+}
+```
+
+C)
+```css
+.button:hover {
+  color: blue smooth;
+}
+```
+
+D)
+```css
+.button {
+  smooth-transition: true;
+}
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **13. Which CSS creates a sticky navigation bar?**
+
+A)
+```css
+nav {
+  position: fixed;
+  top: 0;
+}
+```
+
+B)
+```css
+nav {
+  position: sticky;
+  top: 0;
+}
+```
+
+C)
+```css
+nav {
+  stick-top: true;
+}
+```
+
+D)
+```css
+nav {
+  float: sticky;
+}
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **14. What does `box-sizing: border-box;` do?**
+
+A) Adds a border to the box
+B) Includes padding and border in the element's total width/height
+C) Creates a box shadow
+D) Sets the border style
+
+✅ **Correct Answer:** B
+
+---
+
+### **15. Which CSS creates a linear gradient background?**
+
+A)
+```css
+background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+```
+
+B)
+```css
+background: gradient(#1a2a6c, #b21f1f);
+```
+
+C)
+```css
+background-gradient: linear 135deg;
+```
+
+D)
+```css
+gradient-background: #1a2a6c to #b21f1f;
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **16. Which media query targets mobile devices (max-width 768px)?**
+
+A)
+```css
+@media (max-width: 768px) {
+  /* styles */
+}
+```
+
+B)
+```css
+@mobile (width: 768px) {
+  /* styles */
+}
+```
+
+C)
+```css
+@screen mobile {
+  /* styles */
+}
+```
+
+D)
+```css
+@media mobile-size {
+  /* styles */
+}
+```
+
+✅ **Correct Answer:** A
+
+---
+
+# ⚛️ SECTION C: REACT.JS (Questions 17-26)
+
+---
+
+### **17. Which is the CORRECT way to import useState?**
+
+A)
+```js
+import useState from 'react';
+```
+
+B)
+```js
+import { useState } from 'react';
+```
+
+C)
+```js
+import React.useState;
+```
+
+D)
+```js
+const useState = require('react');
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **18. Which code correctly initializes state with useState?**
+
+A)
+```js
+const [count, setCount] = useState(0);
+```
+
+B)
+```js
+const count = useState(0);
+```
+
+C)
+```js
+useState(count = 0);
+```
+
+D)
+```js
+const [count] = new useState(0);
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **19. Which is the CORRECT React functional component?**
+
+A)
+```js
+function Welcome() {
+  <h1>Hello</h1>
+}
+```
+
+B)
+```js
+function Welcome() {
+  return <h1>Hello</h1>;
+}
+```
+
+C)
+```js
+component Welcome() {
+  return <h1>Hello</h1>;
+}
+```
+
+D)
+```js
+const Welcome = <h1>Hello</h1>;
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **20. Which code correctly handles button click in React?**
+
+A)
+```js
+<button onClick={handleClick()}>Click</button>
+```
+
+B)
+```js
+<button onClick={handleClick}>Click</button>
+```
+
+C)
+```js
+<button click={handleClick}>Click</button>
+```
+
+D)
+```js
+<button onPress={handleClick}>Click</button>
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **21. Which code correctly handles input change in React?**
+
+A)
+```js
+<input value={name} onChange={(e) => setName(e.target.value)} />
+```
+
+B)
+```js
+<input value={name} change={setName} />
+```
+
+C)
+```js
+<input model={name} />
+```
+
+D)
+```js
+<input bind={name} />
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **22. Which code correctly renders a list with key?**
+
+A)
+```js
+items.map(item => <li>{item.name}</li>)
+```
+
+B)
+```js
+items.map(item => <li key={item.id}>{item.name}</li>)
+```
+
+C)
+```js
+items.forEach(item => <li>{item.name}</li>)
+```
+
+D)
+```js
+items.map(item => <li id={item.id}>{item.name}</li>)
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **23. Which code prevents default form submission in React?**
+
+A)
+```js
+function handleSubmit(e) {
+  e.preventDefault();
+  // form logic
+}
+```
+
+B)
+```js
+function handleSubmit(e) {
+  e.stopSubmit();
+  // form logic
+}
+```
+
+C)
+```js
+function handleSubmit() {
+  prevent.default();
+  // form logic
+}
+```
+
+D)
+```js
+<form nosubmit={true}>
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **24. Which imports React Router components correctly?**
+
+A)
+```js
+import { Router, Route, Link } from 'react-router';
+```
+
+B)
+```js
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+```
+
+C)
+```js
+import Router from 'react-router-dom';
+```
+
+D)
+```js
+const { Route, Link } = require('react-router');
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **25. Which code correctly creates a route in React Router?**
+
+A)
+```js
+<Route path="/about" element={<About />} />
+```
+
+B)
+```js
+<Route url="/about" component={About} />
+```
+
+C)
+```js
+<Path="/about"><About /></Path>
+```
+
+D)
+```js
+<Route to="/about" render={About} />
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **26. Which code correctly handles checkbox in React?**
+
+A)
+```js
+<input type="checkbox" 
+  checked={agree} 
+  onChange={(e) => setAgree(e.target.checked)} />
+```
+
+B)
+```js
+<input type="checkbox" 
+  value={agree} 
+  onChange={(e) => setAgree(e.target.value)} />
+```
+
+C)
+```js
+<input type="checkbox" 
+  model={agree} />
+```
+
+D)
+```js
+<input type="checkbox" 
+  bind={agree} />
+```
+
+✅ **Correct Answer:** A
+
+---
+
+# 🟢 SECTION D: NODE.JS & EXPRESS (Questions 27-33)
+
+---
+
+### **27. Which code correctly creates an Express server?**
+
+A)
+```js
+const app = express();
+app.start(3000);
+```
+
+B)
+```js
+const express = require('express');
+const app = express();
+app.listen(3000);
+```
+
+C)
+```js
+express.createServer(3000);
+```
+
+D)
+```js
+const app = new express();
+app.run(3000);
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **28. Which middleware parses JSON request bodies?**
+
+A)
+```js
+app.use(json());
+```
+
+B)
+```js
+app.use(express.json());
+```
+
+C)
+```js
+app.use(bodyParser());
+```
+
+D)
+```js
+app.parse(json);
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **29. Which code correctly defines a GET route?**
+
+A)
+```js
+app.get('/users', (req, res) => {
+  res.send("Users List");
+});
+```
+
+B)
+```js
+app.route('/users', function(req, res) {
+  res.send("Users List");
+});
+```
+
+C)
+```js
+get('/users', res.send("Users List"));
+```
+
+D)
+```js
+app.fetch('/users', res);
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **30. Which code correctly handles POST request?**
+
+A)
+```js
+app.post('/user', (req, res) => {
+  console.log(req.body);
+  res.send("Created");
+});
+```
+
+B)
+```js
+app.get('/user', (req, res) => {
+  console.log(req.body);
+});
+```
+
+C)
+```js
+app.create('/user', req.body);
+```
+
+D)
+```js
+post('/user', res.send("Created"));
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **31. Which code correctly sends JSON response?**
+
+A)
+```js
+res.sendJSON({ name: "Ali" });
+```
+
+B)
+```js
+res.json({ name: "Ali" });
+```
+
+C)
+```js
+res.write({ name: "Ali" });
+```
+
+D)
+```js
+res.toJSON({ name: "Ali" });
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **32. Which code correctly accesses URL parameters (/user/:id)?**
+
+A)
+```js
+app.get('/user/:id', (req, res) => {
+  const id = req.params.id;
+  res.send(id);
+});
+```
+
+B)
+```js
+app.get('/user/:id', (req, res) => {
+  const id = req.query.id;
+  res.send(id);
+});
+```
+
+C)
+```js
+app.get('/user/:id', (req, res) => {
+  const id = req.body.id;
+  res.send(id);
+});
+```
+
+D)
+```js
+app.get('/user/:id', (req, res) => {
+  const id = req.id;
+  res.send(id);
+});
+```
+
+✅ **Correct Answer:** A
+
+---
+
+### **33. Which code correctly accesses query parameters (?name=Ali)?**
+
+A)
+```js
+const name = req.params.name;
+```
+
+B)
+```js
+const name = req.query.name;
+```
+
+C)
+```js
+const name = req.body.name;
+```
+
+D)
+```js
+const name = req.url.name;
+```
+
+✅ **Correct Answer:** B
+
+---
+
+# 🍃 SECTION E: MONGODB & MONGOOSE (Questions 34-40)
+
+---
+
+### **34. Which code correctly connects to MongoDB?**
+
+A)
+```js
+mongoose.open('localhost/mydb');
+```
+
+B)
+```js
+mongoose.connect('mongodb://localhost:27017/mydb');
+```
+
+C)
+```js
+mongo.connect('mydb');
+```
+
+D)
+```js
+db.connect('mongodb://mydb');
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **35. Which code correctly defines a Mongoose schema?**
+
+A)
+```js
+const User = {
+  name: String,
+  email: String
+};
+```
+
+B)
+```js
+const UserSchema = new mongoose.Schema({
+  name: String,
+  email: String
+});
+```
+
+C)
+```js
+mongoose.schema('User', { name: String });
+```
+
+D)
+```js
+const UserSchema = Schema({
+  name: String
+});
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **36. Which code correctly creates a Mongoose model?**
+
+A)
+```js
+new UserSchema('User');
+```
+
+B)
+```js
+mongoose.create('User', UserSchema);
+```
+
+C)
+```js
+const User = mongoose.model('User', UserSchema);
+```
+
+D)
+```js
+User.model(UserSchema);
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **37. Which code correctly saves a new document?**
+
+A)
+```js
+User.insert(data);
+```
+
+B)
+```js
+User.create(data);
+```
+
+C)
+```js
+const user = new User(data);
+user.save();
+```
+
+D)
+```js
+User.store(data);
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **38. Which code correctly fetches all documents?**
+
+A)
+```js
+User.findAll();
+```
+
+B)
+```js
+User.get();
+```
+
+C)
+```js
+User.find();
+```
+
+D)
+```js
+User.select();
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **39. Which code correctly updates a document by ID?**
+
+A)
+```js
+User.update(id, data);
+```
+
+B)
+```js
+User.findByIdAndUpdate(id, data);
+```
+
+C)
+```js
+User.modify(id, data);
+```
+
+D)
+```js
+User.change(id, data);
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **40. Which code correctly deletes a document by ID?**
+
+A)
+```js
+User.remove(id);
+```
+
+B)
+```js
+User.delete(id);
+```
+
+C)
+```js
+User.findByIdAndDelete(id);
+```
+
+D)
+```js
+User.drop(id);
+```
+
+✅ **Correct Answer:** C
+
+---
+
+## 📊 ANSWER KEY
+
+| Q# | Answer | Q# | Answer | Q# | Answer | Q# | Answer |
+|----|--------|----|---------|----|--------|----|---------| 
+| 1  | B      | 11 | A       | 21 | A      | 31 | B       |
+| 2  | C      | 12 | A       | 22 | B      | 32 | A       |
+| 3  | B      | 13 | B       | 23 | A      | 33 | B       |
+| 4  | B      | 14 | B       | 24 | B      | 34 | B       |
+| 5  | C      | 15 | A       | 25 | A      | 35 | B       |
+| 6  | B      | 16 | A       | 26 | A      | 36 | C       |
+| 7  | B      | 17 | B       | 27 | B      | 37 | C       |
+| 8  | C      | 18 | A       | 28 | B      | 38 | C       |
+| 9  | A      | 19 | B       | 29 | A      | 39 | B       |
+| 10 | A      | 20 | B       | 30 | A      | 40 | C       |
+
+---
+
+## 📈 GRADING SCALE
+
+- **36-40 correct:** Excellent (90-100%)
+- **32-35 correct:** Very Good (80-89%)
+- **28-31 correct:** Good (70-79%)
+- **24-27 correct:** Pass (60-69%)
+- **Below 24:** Needs Improvement
+
+---
+
+## 📝 TOPICS COVERED
+
+✅ **HTML5:** Semantic elements, forms, input types, audio/video, attributes
+✅ **CSS3:** Flexbox, Grid, positioning, transitions, media queries, gradients
+✅ **React.js:** Components, useState, event handling, forms, React Router, lists
+✅ **Node.js & Express:** Server setup, routing, middleware, req/res objects
+✅ **MongoDB:** Mongoose connection, schemas, models, CRUD operations
+
+---
+
+**Good Luck! 🚀**
+
+*Telesom Academy - Building Future Full Stack Developers*

@@ -1,0 +1,658 @@
+Perfect 👍 understood clearly.
+
+Below are **EXAM-READY multiple-choice questions** where **EACH OPTION IS A FULL CODE SNIPPET**.
+The student must **select ONE correct / valid / working code**.
+
+All questions are **Beginner → Medium**, suitable for **Google Forms**.
+
+---
+
+# ✅ React.js – Code Selection Questions (1–10)
+
+---
+
+### **1. Which is the CORRECT React functional component?**
+
+A)
+
+```js
+function Hello() {
+  return "Hello World";
+}
+```
+
+B)
+
+```js
+function Hello() {
+  return <h1>Hello World</h1>;
+}
+```
+
+C)
+
+```js
+component Hello {
+  render() {
+    return <h1>Hello</h1>;
+  }
+}
+```
+
+D)
+
+```js
+function Hello() {
+  <h1>Hello World</h1>
+}
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **2. Which code correctly uses `useState`?**
+
+A)
+
+```js
+const count = useState(0);
+```
+
+B)
+
+```js
+const [count, setCount] = useState(0);
+```
+
+C)
+
+```js
+useState(count, setCount);
+```
+
+D)
+
+```js
+const count = 0;
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **3. Which React component correctly handles a button click?**
+
+A)
+
+```js
+<button onClick={handleClick()}>Click</button>
+```
+
+B)
+
+```js
+<button onClick={handleClick}>Click</button>
+```
+
+C)
+
+```js
+<button click={handleClick}>Click</button>
+```
+
+D)
+
+```js
+<button onPress={handleClick}>Click</button>
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **4. Which code correctly renders a list with `key`?**
+
+A)
+
+```js
+items.map(item => <li>{item.name}</li>)
+```
+
+B)
+
+```js
+items.map(item => <li key={item}>{item.name}</li>)
+```
+
+C)
+
+```js
+items.map(item => <li key={item.id}>{item.name}</li>)
+```
+
+D)
+
+```js
+items.map(item => <li id={item.id}>{item.name}</li>)
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **5. Which code correctly uses `useEffect` to call API once?**
+
+A)
+
+```js
+useEffect(() => {
+  fetchData();
+});
+```
+
+B)
+
+```js
+useEffect(fetchData, []);
+```
+
+C)
+
+```js
+useEffect(() => {
+  fetchData();
+}, []);
+```
+
+D)
+
+```js
+useEffect(() => fetchData);
+```
+
+✅ **Correct Answer:** C
+
+---
+
+# ✅ Node.js + Express – Code Selection Questions (11–20)
+
+---
+
+### **6. Which code correctly creates an Express server?**
+
+A)
+
+```js
+const app = express();
+app.start(3000);
+```
+
+B)
+
+```js
+const express = require('express');
+const app = express();
+app.listen(3000);
+```
+
+C)
+
+```js
+express.createServer(3000);
+```
+
+D)
+
+```js
+app.run(3000);
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **7. Which code correctly defines a GET route?**
+
+A)
+
+```js
+app.route('/users', function(req, res) {});
+```
+
+B)
+
+```js
+app.get('/users', (req, res) => {
+  res.send("Users");
+});
+```
+
+C)
+
+```js
+app.fetch('/users', res.send("Users"));
+```
+
+D)
+
+```js
+get('/users', res);
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **8. Which code correctly sends JSON response?**
+
+A)
+
+```js
+res.sendJSON({ name: "Ali" });
+```
+
+B)
+
+```js
+res.json({ name: "Ali" });
+```
+
+C)
+
+```js
+res.write({ name: "Ali" });
+```
+
+D)
+
+```js
+res.text({ name: "Ali" });
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **9. Which middleware correctly parses JSON body?**
+
+A)
+
+```js
+app.use(json());
+```
+
+B)
+
+```js
+app.use(express.json());
+```
+
+C)
+
+```js
+app.use(bodyParser());
+```
+
+D)
+
+```js
+app.use(parse.json());
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **10. Which code correctly handles POST request?**
+
+A)
+
+```js
+app.get('/user', (req, res) => {});
+```
+
+B)
+
+```js
+app.post('/user', (req, res) => {
+  res.send(req.body);
+});
+```
+
+C)
+
+```js
+app.send('/user', req.body);
+```
+
+D)
+
+```js
+post('/user', req.body);
+```
+
+✅ **Correct Answer:** B
+
+---
+
+# ✅ MongoDB + Mongoose – Code Selection Questions (21–30)
+
+---
+
+### **11. Which code correctly connects to MongoDB using Mongoose?**
+
+A)
+
+```js
+mongoose.open('localhost/mydb');
+```
+
+B)
+
+```js
+mongoose.connect('mongodb://localhost:27017/mydb');
+```
+
+C)
+
+```js
+mongo.connect('mydb');
+```
+
+D)
+
+```js
+db.connect('mongodb');
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **12. Which code correctly defines a Mongoose schema?**
+
+A)
+
+```js
+const User = {
+  name: String
+};
+```
+
+B)
+
+```js
+const UserSchema = new mongoose.Schema({
+  name: String
+});
+```
+
+C)
+
+```js
+mongoose.schema('User', { name: String });
+```
+
+D)
+
+```js
+new Schema.User({ name });
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **13. Which code correctly creates a Mongoose model?**
+
+A)
+
+```js
+new UserSchema('User');
+```
+
+B)
+
+```js
+mongoose.create('User', UserSchema);
+```
+
+C)
+
+```js
+const User = mongoose.model('User', UserSchema);
+```
+
+D)
+
+```js
+User.model(UserSchema);
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **14. Which code correctly saves a document?**
+
+A)
+
+```js
+User.insert(data);
+```
+
+B)
+
+```js
+User.save(data);
+```
+
+C)
+
+```js
+const user = new User(data);
+user.save();
+```
+
+D)
+
+```js
+User.store(data);
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **15. Which code correctly fetches all users?**
+
+A)
+
+```js
+User.findAll();
+```
+
+B)
+
+```js
+User.get();
+```
+
+C)
+
+```js
+User.find();
+```
+
+D)
+
+```js
+User.select();
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **16. Which schema field is VALID?**
+
+A)
+
+```js
+email: email
+```
+
+B)
+
+```js
+email: String
+```
+
+C)
+
+```js
+email: "string"
+```
+
+D)
+
+```js
+email: text
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **17. Which code correctly enables timestamps?**
+
+A)
+
+```js
+new Schema({}, timestamps)
+```
+
+B)
+
+```js
+new Schema({}, { timestamps: true })
+```
+
+C)
+
+```js
+Schema.timestamps = true
+```
+
+D)
+
+```js
+timestamps: yes
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **18. Which code correctly deletes by ID?**
+
+A)
+
+```js
+User.remove(id);
+```
+
+B)
+
+```js
+User.deleteById(id);
+```
+
+C)
+
+```js
+User.findByIdAndDelete(id);
+```
+
+D)
+
+```js
+User.drop(id);
+```
+
+✅ **Correct Answer:** C
+
+---
+
+### **19. Which code correctly updates a document?**
+
+A)
+
+```js
+User.update(id, data);
+```
+
+B)
+
+```js
+User.findByIdAndUpdate(id, data);
+```
+
+C)
+
+```js
+User.change(id, data);
+```
+
+D)
+
+```js
+User.modify(data);
+```
+
+✅ **Correct Answer:** B
+
+---
+
+### **20. Which code correctly exports a model?**
+
+A)
+
+```js
+export User;
+```
+
+B)
+
+```js
+module.exports = User;
+```
+
+C)
+
+```js
+exports User;
+```
+
+D)
+
+```js
+return User;
+```
+
+✅ **Correct Answer:** B
+
+---
+
+## ✅ Next Options (Tell me what you want)
+
+I can now:
+
+* 🔹 Convert this into **Google Forms import format**
+* 🔹 Add **difficulty levels per question**
+* 🔹 Create **separate exams per technology**
+* 🔹 Add **real-world scenario questions**
+* 🔹 Provide **answer-only sheet for teachers**
+
+Just tell me 👍
