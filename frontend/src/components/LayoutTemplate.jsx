@@ -80,7 +80,7 @@ const LayoutTemplate = () => {
 
       {/* Bottom Footer */}
       <footer className="layout-footer">
-        <p>&copy; 2024 Telesom Academy - Full Stack Developer Exam Platform</p>
+        <p>&copy; 2026 Telesom Academy - Full Stack Developer Exam Platform</p>
       </footer>
     </div>
   );
