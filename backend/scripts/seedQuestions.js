@@ -1,450 +1,580 @@
-import pool from '../config/database.js';
-import dotenv from 'dotenv';
+import pool from "../config/database.js";
+import dotenv from "dotenv";
 
 dotenv.config();
 
+// Full Stack Developer Exam — 50 questions
+// Sections: HTML, CSS, JavaScript, React, MySQL, MongoDB, Express.
+
 const questions = [
-  // HTML5 Questions (1-8)
-  {
-    question_number: 1,
-    section: 'HTML5',
-    question_text: 'Which is the CORRECT HTML5 semantic structure?',
-    option_a: '<div class="header">\n  <div class="nav">Navigation</div>\n</div>',
-    option_b: '<header>\n  <nav>Navigation</nav>\n</header>',
-    option_c: '<head>\n  <navigation>Navigation</navigation>\n</head>',
-    option_d: '<top>\n  <menu>Navigation</menu>\n</top>',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 2,
-    section: 'HTML5',
-    question_text: 'Which HTML5 input type is used for email validation?',
-    option_a: '<input type="text" pattern="email">',
-    option_b: '<input type="mail">',
-    option_c: '<input type="email">',
-    option_d: '<input type="text" validate="email">',
-    correct_answer: 'C'
-  },
-  {
-    question_number: 3,
-    section: 'HTML5',
-    question_text: 'Which form element is used for multiple selections?',
-    option_a: '<select>\n  <option value="a">A</option>\n  <option value="b">B</option>\n</select>',
-    option_b: '<select multiple>\n  <option value="a">A</option>\n  <option value="b">B</option>\n</select>',
-    option_c: '<multiselect>\n  <option value="a">A</option>\n</multiselect>',
-    option_d: '<input type="checkbox-select">',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 4,
-    section: 'HTML5',
-    question_text: 'Which tag creates an audio player in HTML5?',
-    option_a: '<sound src="audio.mp3"></sound>',
-    option_b: '<audio controls>\n  <source src="audio.mp3" type="audio/mpeg">\n</audio>',
-    option_c: '<music src="audio.mp3"></music>',
-    option_d: '<media type="audio" src="audio.mp3"></media>',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 5,
-    section: 'HTML5',
-    question_text: 'Which is the correct video tag with controls?',
-    option_a: '<video src="movie.mp4" />',
-    option_b: '<vid controls>\n  <source src="movie.mp4">\n</vid>',
-    option_c: '<video controls>\n  <source src="movie.mp4" type="video/mp4">\n</video>',
-    option_d: '<media-player src="movie.mp4"></media-player>',
-    correct_answer: 'C'
-  },
-  {
-    question_number: 6,
-    section: 'HTML5',
-    question_text: 'What is the purpose of the `required` attribute?',
-    option_a: 'Makes the field optional',
-    option_b: 'Makes the field mandatory before form submission',
-    option_c: 'Adds red border to input',
-    option_d: 'Validates email format',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 7,
-    section: 'HTML5',
-    question_text: 'Which HTML5 element represents a footer section?',
-    option_a: '<bottom>',
-    option_b: '<footer>',
-    option_c: '<end>',
-    option_d: '<footersection>',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 8,
-    section: 'HTML5',
-    question_text: 'Which attribute makes a text input accept only numbers?',
-    option_a: '<input type="text" pattern="number">',
-    option_b: '<input type="num">',
-    option_c: '<input type="number">',
-    option_d: '<input type="text" validate="numeric">',
-    correct_answer: 'C'
-  },
-  // CSS3 Questions (9-16)
-  {
-    question_number: 9,
-    section: 'CSS3',
-    question_text: 'Which CSS creates a flex container with centered items?',
-    option_a: '.container {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}',
-    option_b: '.container {\n  flex: true;\n  center: both;\n}',
-    option_c: '.container {\n  display: flexbox;\n  align: center;\n}',
-    option_d: '.container {\n  flex-display: center;\n}',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 10,
-    section: 'CSS3',
-    question_text: 'Which CSS creates a responsive grid with auto-fit columns?',
-    option_a: '.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n}',
-    option_b: '.grid {\n  display: flex;\n  columns: auto;\n}',
-    option_c: '.grid {\n  grid: auto-fit;\n}',
-    option_d: '.grid {\n  display: grid;\n  auto-columns: 300px;\n}',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 11,
-    section: 'CSS3',
-    question_text: 'Which CSS property creates rounded corners?',
-    option_a: 'border-radius: 10px;',
-    option_b: 'corner-radius: 10px;',
-    option_c: 'rounded-corner: 10px;',
-    option_d: 'border-round: 10px;',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 12,
-    section: 'CSS3',
-    question_text: 'Which CSS creates a smooth color transition on hover?',
-    option_a: '.button {\n  transition: color 0.3s;\n}\n.button:hover {\n  color: blue;\n}',
-    option_b: '.button {\n  animate: color 0.3s;\n}',
-    option_c: '.button:hover {\n  color: blue smooth;\n}',
-    option_d: '.button {\n  smooth-transition: true;\n}',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 13,
-    section: 'CSS3',
-    question_text: 'Which CSS creates a sticky navigation bar?',
-    option_a: 'nav {\n  position: fixed;\n  top: 0;\n}',
-    option_b: 'nav {\n  position: sticky;\n  top: 0;\n}',
-    option_c: 'nav {\n  stick-top: true;\n}',
-    option_d: 'nav {\n  float: sticky;\n}',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 14,
-    section: 'CSS3',
-    question_text: 'What does `box-sizing: border-box;` do?',
-    option_a: 'Adds a border to the box',
-    option_b: 'Includes padding and border in the element\'s total width/height',
-    option_c: 'Creates a box shadow',
-    option_d: 'Sets the border style',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 15,
-    section: 'CSS3',
-    question_text: 'Which CSS creates a linear gradient background?',
-    option_a: 'background: linear-gradient(135deg, #1a2a6c, #b21f1f);',
-    option_b: 'background: gradient(#1a2a6c, #b21f1f);',
-    option_c: 'background-gradient: linear 135deg;',
-    option_d: 'gradient-background: #1a2a6c to #b21f1f;',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 16,
-    section: 'CSS3',
-    question_text: 'Which media query targets mobile devices (max-width 768px)?',
-    option_a: '@media (max-width: 768px) {\n  /* styles */\n}',
-    option_b: '@mobile (width: 768px) {\n  /* styles */\n}',
-    option_c: '@screen mobile {\n  /* styles */\n}',
-    option_d: '@media mobile-size {\n  /* styles */\n}',
-    correct_answer: 'A'
-  },
-  // React.js Questions (17-26)
-  {
-    question_number: 17,
-    section: 'React.js',
-    question_text: 'Which is the CORRECT way to import useState?',
-    option_a: 'import useState from \'react\';',
-    option_b: 'import { useState } from \'react\';',
-    option_c: 'import React.useState;',
-    option_d: 'const useState = require(\'react\');',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 18,
-    section: 'React.js',
-    question_text: 'Which code correctly initializes state with useState?',
-    option_a: 'const [count, setCount] = useState(0);',
-    option_b: 'const count = useState(0);',
-    option_c: 'useState(count = 0);',
-    option_d: 'const [count] = new useState(0);',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 19,
-    section: 'React.js',
-    question_text: 'Which is the CORRECT React functional component?',
-    option_a: 'function Welcome() {\n  <h1>Hello</h1>\n}',
-    option_b: 'function Welcome() {\n  return <h1>Hello</h1>;\n}',
-    option_c: 'component Welcome() {\n  return <h1>Hello</h1>;\n}',
-    option_d: 'const Welcome = <h1>Hello</h1>;',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 20,
-    section: 'React.js',
-    question_text: 'Which code correctly handles button click in React?',
-    option_a: '<button onClick={handleClick()}>Click</button>',
-    option_b: '<button onClick={handleClick}>Click</button>',
-    option_c: '<button click={handleClick}>Click</button>',
-    option_d: '<button onPress={handleClick}>Click</button>',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 21,
-    section: 'React.js',
-    question_text: 'Which code correctly handles input change in React?',
-    option_a: '<input value={name} onChange={(e) => setName(e.target.value)} />',
-    option_b: '<input value={name} change={setName} />',
-    option_c: '<input model={name} />',
-    option_d: '<input bind={name} />',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 22,
-    section: 'React.js',
-    question_text: 'Which code correctly renders a list with key?',
-    option_a: 'items.map(item => <li>{item.name}</li>)',
-    option_b: 'items.map(item => <li key={item.id}>{item.name}</li>)',
-    option_c: 'items.forEach(item => <li>{item.name}</li>)',
-    option_d: 'items.map(item => <li id={item.id}>{item.name}</li>)',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 23,
-    section: 'React.js',
-    question_text: 'Which code prevents default form submission in React?',
-    option_a: 'function handleSubmit(e) {\n  e.preventDefault();\n  // form logic\n}',
-    option_b: 'function handleSubmit(e) {\n  e.stopSubmit();\n  // form logic\n}',
-    option_c: 'function handleSubmit() {\n  prevent.default();\n  // form logic\n}',
-    option_d: '<form nosubmit={true}>',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 24,
-    section: 'React.js',
-    question_text: 'Which imports React Router components correctly?',
-    option_a: 'import { Router, Route, Link } from \'react-router\';',
-    option_b: 'import { BrowserRouter, Routes, Route, Link } from \'react-router-dom\';',
-    option_c: 'import Router from \'react-router-dom\';',
-    option_d: 'const { Route, Link } = require(\'react-router\');',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 25,
-    section: 'React.js',
-    question_text: 'Which code correctly creates a route in React Router?',
-    option_a: '<Route path="/about" element={<About />} />',
-    option_b: '<Route url="/about" component={About} />',
-    option_c: '<Path="/about"><About /></Path>',
-    option_d: '<Route to="/about" render={About} />',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 26,
-    section: 'React.js',
-    question_text: 'Which code correctly handles checkbox in React?',
-    option_a: '<input type="checkbox" \n  checked={agree} \n  onChange={(e) => setAgree(e.target.checked)} />',
-    option_b: '<input type="checkbox" \n  value={agree} \n  onChange={(e) => setAgree(e.target.value)} />',
-    option_c: '<input type="checkbox" \n  model={agree} />',
-    option_d: '<input type="checkbox" \n  bind={agree} />',
-    correct_answer: 'A'
-  },
-  // Node.js & Express Questions (27-33)
-  {
-    question_number: 27,
-    section: 'Node.js & Express',
-    question_text: 'Which code correctly creates an Express server?',
-    option_a: 'const app = express();\napp.start(3000);',
-    option_b: 'const express = require(\'express\');\nconst app = express();\napp.listen(3000);',
-    option_c: 'express.createServer(3000);',
-    option_d: 'const app = new express();\napp.run(3000);',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 28,
-    section: 'Node.js & Express',
-    question_text: 'Which middleware parses JSON request bodies?',
-    option_a: 'app.use(json());',
-    option_b: 'app.use(express.json());',
-    option_c: 'app.use(bodyParser());',
-    option_d: 'app.parse(json);',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 29,
-    section: 'Node.js & Express',
-    question_text: 'Which code correctly defines a GET route?',
-    option_a: 'app.get(\'/users\', (req, res) => {\n  res.send("Users List");\n});',
-    option_b: 'app.route(\'/users\', function(req, res) {\n  res.send("Users List");\n});',
-    option_c: 'get(\'/users\', res.send("Users List"));',
-    option_d: 'app.fetch(\'/users\', res);',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 30,
-    section: 'Node.js & Express',
-    question_text: 'Which code correctly handles POST request?',
-    option_a: 'app.post(\'/user\', (req, res) => {\n  console.log(req.body);\n  res.send("Created");\n});',
-    option_b: 'app.get(\'/user\', (req, res) => {\n  console.log(req.body);\n});',
-    option_c: 'app.create(\'/user\', req.body);',
-    option_d: 'post(\'/user\', res.send("Created"));',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 31,
-    section: 'Node.js & Express',
-    question_text: 'Which code correctly sends JSON response?',
-    option_a: 'res.sendJSON({ name: "Ali" });',
-    option_b: 'res.json({ name: "Ali" });',
-    option_c: 'res.write({ name: "Ali" });',
-    option_d: 'res.toJSON({ name: "Ali" });',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 32,
-    section: 'Node.js & Express',
-    question_text: 'Which code correctly accesses URL parameters (/user/:id)?',
-    option_a: 'app.get(\'/user/:id\', (req, res) => {\n  const id = req.params.id;\n  res.send(id);\n});',
-    option_b: 'app.get(\'/user/:id\', (req, res) => {\n  const id = req.query.id;\n  res.send(id);\n});',
-    option_c: 'app.get(\'/user/:id\', (req, res) => {\n  const id = req.body.id;\n  res.send(id);\n});',
-    option_d: 'app.get(\'/user/:id\', (req, res) => {\n  const id = req.id;\n  res.send(id);\n});',
-    correct_answer: 'A'
-  },
-  {
-    question_number: 33,
-    section: 'Node.js & Express',
-    question_text: 'Which code correctly accesses query parameters (?name=Ali)?',
-    option_a: 'const name = req.params.name;',
-    option_b: 'const name = req.query.name;',
-    option_c: 'const name = req.body.name;',
-    option_d: 'const name = req.url.name;',
-    correct_answer: 'B'
-  },
-  // MongoDB & Mongoose Questions (34-40)
-  {
-    question_number: 34,
-    section: 'MongoDB & Mongoose',
-    question_text: 'Which code correctly connects to MongoDB?',
-    option_a: 'mongoose.open(\'localhost/mydb\');',
-    option_b: 'mongoose.connect(\'mongodb://localhost:27017/mydb\');',
-    option_c: 'mongo.connect(\'mydb\');',
-    option_d: 'db.connect(\'mongodb://mydb\');',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 35,
-    section: 'MongoDB & Mongoose',
-    question_text: 'Which code correctly defines a Mongoose schema?',
-    option_a: 'const User = {\n  name: String,\n  email: String\n};',
-    option_b: 'const UserSchema = new mongoose.Schema({\n  name: String,\n  email: String\n});',
-    option_c: 'mongoose.schema(\'User\', { name: String });',
-    option_d: 'const UserSchema = Schema({\n  name: String\n});',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 36,
-    section: 'MongoDB & Mongoose',
-    question_text: 'Which code correctly creates a Mongoose model?',
-    option_a: 'new UserSchema(\'User\');',
-    option_b: 'mongoose.create(\'User\', UserSchema);',
-    option_c: 'const User = mongoose.model(\'User\', UserSchema);',
-    option_d: 'User.model(UserSchema);',
-    correct_answer: 'C'
-  },
-  {
-    question_number: 37,
-    section: 'MongoDB & Mongoose',
-    question_text: 'Which code correctly saves a new document?',
-    option_a: 'User.insert(data);',
-    option_b: 'User.create(data);',
-    option_c: 'const user = new User(data);\nuser.save();',
-    option_d: 'User.store(data);',
-    correct_answer: 'C'
-  },
-  {
-    question_number: 38,
-    section: 'MongoDB & Mongoose',
-    question_text: 'Which code correctly fetches all documents?',
-    option_a: 'User.findAll();',
-    option_b: 'User.get();',
-    option_c: 'User.find();',
-    option_d: 'User.select();',
-    correct_answer: 'C'
-  },
-  {
-    question_number: 39,
-    section: 'MongoDB & Mongoose',
-    question_text: 'Which code correctly updates a document by ID?',
-    option_a: 'User.update(id, data);',
-    option_b: 'User.findByIdAndUpdate(id, data);',
-    option_c: 'User.modify(id, data);',
-    option_d: 'User.change(id, data);',
-    correct_answer: 'B'
-  },
-  {
-    question_number: 40,
-    section: 'MongoDB & Mongoose',
-    question_text: 'Which code correctly deletes a document by ID?',
-    option_a: 'User.remove(id);',
-    option_b: 'User.delete(id);',
-    option_c: 'User.findByIdAndDelete(id);',
-    option_d: 'User.drop(id);',
-    correct_answer: 'C'
-  }
+  // Part 1: HTML (1–5)
+  [
+    1,
+    "HTML",
+    "Which tag is the best choice for the main navigation links of a website?",
+    '<div class="nav">',
+    "<nav>",
+    "<menu>",
+    "<section>",
+    "B",
+  ],
+  [
+    2,
+    "HTML",
+    'What happens when you write <input type="text" disabled> and submit the form?',
+    "The value is sent to the server",
+    "The value is sent, but as an empty string",
+    "The value is NOT sent to the server",
+    "The browser shows an error",
+    "C",
+  ],
+  [
+    3,
+    "HTML",
+    "Which attribute makes a script download in the background and run only after the HTML is fully parsed, in order?",
+    "async",
+    "defer",
+    "lazy",
+    'type="module-late"',
+    "B",
+  ],
+  [
+    4,
+    "HTML",
+    "How many <h1> tags does HTML5 allow in a page?",
+    "Only one, or the page is invalid",
+    "Exactly two",
+    "The spec allows many, but one is best practice for SEO and accessibility",
+    "None, <h1> was removed",
+    "C",
+  ],
+  [
+    5,
+    "HTML",
+    "What is the difference between <b> and <strong>?",
+    "No difference at all",
+    "<strong> shows the text in a bigger size",
+    "<b> is only for headings",
+    "<strong> means the text is important, while <b> is only visual bold",
+    "D",
+  ],
+
+  // Part 2: CSS (6–10)
+  [
+    6,
+    "CSS",
+    "Which selector has the HIGHEST specificity?",
+    "div p",
+    ".box p",
+    "#box",
+    "div.box.item",
+    "C",
+  ],
+  [
+    7,
+    "CSS",
+    "An element has width: 200px; padding: 20px; border: 5px solid; and box-sizing: border-box. What is the total width on screen?",
+    "250px",
+    "245px",
+    "200px",
+    "225px",
+    "C",
+  ],
+  [
+    8,
+    "CSS",
+    "You write margin: 0 auto; on a <div> but it does NOT center. What is the most likely reason?",
+    "The div has no width set (it is a block that fills the line)",
+    "auto only works on <span>",
+    "You must use padding: auto",
+    "margin does not work on div",
+    "A",
+  ],
+  [
+    9,
+    "CSS",
+    "What does position: absolute use as its reference?",
+    "The browser window always",
+    "The nearest ancestor that has a position other than static",
+    "The parent element always",
+    "The previous sibling",
+    "B",
+  ],
+  [
+    10,
+    "CSS",
+    "In Flexbox, which property aligns items along the main axis?",
+    "align-items",
+    "align-content",
+    "justify-content",
+    "flex-align",
+    "C",
+  ],
+
+  // Part 3: JavaScript (11–20)
+  [
+    11,
+    "JavaScript",
+    "What is the output?\n\nconsole.log(typeof null);",
+    '"null"',
+    '"undefined"',
+    '"object"',
+    '"number"',
+    "C",
+  ],
+  [
+    12,
+    "JavaScript",
+    "What is the output?\n\nconsole.log(0.1 + 0.2 === 0.3);",
+    "true",
+    "false",
+    "undefined",
+    "TypeError",
+    "B",
+  ],
+  [
+    13,
+    "JavaScript",
+    "What is the output?\n\nconsole.log(a);\nvar a = 5;",
+    "5",
+    "ReferenceError",
+    "undefined",
+    "null",
+    "C",
+  ],
+  [
+    14,
+    "JavaScript",
+    "What is the output?\n\nconsole.log(b);\nlet b = 5;",
+    "undefined",
+    "5",
+    "null",
+    "ReferenceError",
+    "D",
+  ],
+  [
+    15,
+    "JavaScript",
+    "What is the output?\n\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+    "0 1 2",
+    "3 3 3",
+    "2 2 2",
+    "undefined undefined undefined",
+    "B",
+  ],
+  [
+    16,
+    "JavaScript",
+    "What is the output?\n\nconsole.log([] + []);\nconsole.log([] == false);",
+    '"" and true',
+    "0 and false",
+    '"[]" and true',
+    "undefined and false",
+    "A",
+  ],
+  [
+    17,
+    "JavaScript",
+    "What is the output order?\n\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
+    "A B C D",
+    "A D B C",
+    "A D C B",
+    "A C D B",
+    "C",
+  ],
+  [
+    18,
+    "JavaScript",
+    'What is the output?\n\nconst obj = { name: "Ali" };\nconst copy = obj;\ncopy.name = "Omar";\nconsole.log(obj.name);',
+    '"Ali"',
+    '"Omar"',
+    "undefined",
+    "TypeError",
+    "B",
+  ],
+  [
+    19,
+    "JavaScript",
+    "What is the output?\n\nconsole.log([10, 9, 1].sort());",
+    "[1, 9, 10]",
+    "[10, 9, 1]",
+    "[1, 10, 9]",
+    "[9, 10, 1]",
+    "C",
+  ],
+  [
+    20,
+    "JavaScript",
+    'What is the output?\n\nconst user = {\n  name: "Sara",\n  greet: function () { return () => this.name; }\n};\nconsole.log(user.greet()());',
+    "undefined",
+    '"Sara"',
+    "TypeError",
+    "window",
+    "B",
+  ],
+
+  // Part 4: React (21–30)
+  [
+    21,
+    "React",
+    "What is wrong with this code?\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={setCount(count + 1)}>{count}</button>;\n}",
+    "Nothing, it works",
+    "setCount runs during render and causes an infinite loop",
+    "useState needs a second argument",
+    "Buttons cannot have onClick",
+    "B",
+  ],
+  [
+    22,
+    "React",
+    "What is the final value of count after ONE click?\n\nconst [count, setCount] = useState(0);\nfunction handleClick() {\n  setCount(count + 1);\n  setCount(count + 1);\n  setCount(count + 1);\n}",
+    "3",
+    "0",
+    "1",
+    "2",
+    "C",
+  ],
+  [
+    23,
+    "React",
+    "What does an empty dependency array do?\n\nuseEffect(() => { fetchData(); }, []);",
+    "Runs after every render",
+    "Never runs",
+    "Runs only once, after the first render",
+    "Runs only when the component unmounts",
+    "C",
+  ],
+  [
+    24,
+    "React",
+    "Why is this a bug?\n\nconst [items, setItems] = useState([1, 2, 3]);\nfunction add() {\n  items.push(4);\n  setItems(items);\n}",
+    "push does not exist in React",
+    "The array is the same reference, so React may not re-render",
+    "setItems only accepts numbers",
+    "It is not a bug",
+    "B",
+  ],
+  [
+    25,
+    "React",
+    "What is the main purpose of the key prop in a list?",
+    "To style each item",
+    "To make items clickable",
+    "To help React identify which items changed, were added, or were removed",
+    "To encrypt the data",
+    "C",
+  ],
+  [
+    26,
+    "React",
+    'What does this code print when the component first renders?\n\nuseEffect(() => {\n  console.log("A");\n  return () => console.log("B");\n}, []);',
+    "A then B",
+    "B then A",
+    "Only A (and B runs later when the component unmounts)",
+    "Only B",
+    "C",
+  ],
+  [
+    27,
+    "React",
+    "Which statement about useRef is TRUE?",
+    "Changing ref.current causes a re-render",
+    "Changing ref.current does NOT cause a re-render",
+    "useRef can only store DOM elements",
+    "useRef works only in class components",
+    "B",
+  ],
+  [
+    28,
+    "React",
+    'What is the problem here?\n\nfunction App() {\n  if (loggedIn) {\n    const [name, setName] = useState("");\n  }\n  return <div />;\n}',
+    "useState cannot store strings",
+    "Hooks must not be called inside conditions",
+    "loggedIn must be a state",
+    "There is no problem",
+    "B",
+  ],
+  [
+    29,
+    "React",
+    "What does React.memo do?",
+    "Saves data in local storage",
+    "Skips re-rendering a component if its props did not change",
+    "Memorizes the state forever",
+    "Makes a component run faster than the browser",
+    "B",
+  ],
+  [
+    30,
+    "React",
+    'In React, what is the correct way to update an object in state?\n\nconst [user, setUser] = useState({ name: "Ali", age: 20 });',
+    "user.age = 21;",
+    "setUser(user.age = 21);",
+    "setUser({ ...user, age: 21 });",
+    "setUser({ age: 21 }); (this keeps name)",
+    "C",
+  ],
+
+  // Part 5: MySQL (31–35)
+  [
+    31,
+    "MySQL",
+    "A table has 5 rows, and the salary column is NULL in 2 of them. What does SELECT COUNT(salary) FROM employees; return?",
+    "5",
+    "3",
+    "2",
+    "0",
+    "B",
+  ],
+  [
+    32,
+    "MySQL",
+    "What is the difference between WHERE and HAVING?",
+    "No difference",
+    "WHERE filters rows before grouping, and HAVING filters groups after GROUP BY",
+    "HAVING is faster than WHERE",
+    "WHERE works only with numbers",
+    "B",
+  ],
+  [
+    33,
+    "MySQL",
+    "Table A has 3 rows and table B has 4 rows. How many rows does SELECT * FROM A CROSS JOIN B; return?",
+    "7",
+    "4",
+    "12",
+    "3",
+    "C",
+  ],
+  [
+    34,
+    "MySQL",
+    "What does SELECT * FROM users WHERE age = NULL; return?",
+    "All users with no age",
+    "All users",
+    "An error",
+    "No rows (use IS NULL instead)",
+    "D",
+  ],
+  [
+    35,
+    "MySQL",
+    "Which join returns ALL rows from the left table, even if there is no match in the right table?",
+    "INNER JOIN",
+    "LEFT JOIN",
+    "RIGHT JOIN",
+    "CROSS JOIN",
+    "B",
+  ],
+
+  // Part 6: MongoDB (36–40)
+  [
+    36,
+    "MongoDB",
+    "What does this query do?\n\ndb.users.find({ age: { $gt: 18, $lt: 30 } })",
+    "Finds users with age 18 or 30",
+    "Finds users older than 18 AND younger than 30",
+    "Finds users older than 30",
+    "Gives a syntax error",
+    "B",
+  ],
+  [
+    37,
+    "MongoDB",
+    "What is _id in a MongoDB document?",
+    "An optional field",
+    "A field that can be duplicated",
+    "A unique primary key that MongoDB adds automatically if you do not give one",
+    "A text field only",
+    "C",
+  ],
+  [
+    38,
+    "MongoDB",
+    'What happens if you run this?\n\ndb.users.updateOne({ name: "Ali" }, { age: 25 })',
+    "It sets the age to 25",
+    "It throws an error because the update needs an operator like $set",
+    "It deletes the user",
+    "It updates all users named Ali",
+    "B",
+  ],
+  [
+    39,
+    "MongoDB",
+    'Which query finds users whose name is "Ali" OR "Omar"?',
+    'db.users.find({ name: "Ali", name: "Omar" })',
+    'db.users.find({ name: { $in: ["Ali", "Omar"] } })',
+    'db.users.find({ name: ["Ali", "Omar"] })',
+    'db.users.find({ $and: ["Ali", "Omar"] })',
+    "B",
+  ],
+  [
+    40,
+    "MongoDB",
+    "In MongoDB, how do you usually connect data from two collections (like a SQL JOIN)?",
+    "$join",
+    "$lookup in an aggregation pipeline",
+    "db.join()",
+    "It is not possible at all",
+    "B",
+  ],
+
+  // Part 7: Express.js (41–50)
+  [
+    41,
+    "Express",
+    'What is the problem with this code?\n\napp.get("/users", (req, res) => {\n  res.send("First");\n  res.send("Second");\n});',
+    "Nothing, the client gets both messages",
+    "Error: cannot set headers after they are sent",
+    "The server restarts",
+    'The client gets only "Second"',
+    "B",
+  ],
+  [
+    42,
+    "Express",
+    "What does next() do in middleware?",
+    "Ends the response",
+    "Restarts the server",
+    "Passes control to the next middleware or route handler",
+    "Redirects to the next page",
+    "C",
+  ],
+  [
+    43,
+    "Express",
+    "What happens if a middleware does NOT call next() and does NOT send a response?",
+    "The next route runs anyway",
+    "The request hangs (the client waits forever)",
+    "Express sends a 404",
+    "Express sends a 500",
+    "B",
+  ],
+  [
+    44,
+    "Express",
+    'A request comes to /users/42?sort=desc. Which is correct?\n\napp.get("/users/:id", (req, res) => { ... });',
+    'req.params.id = "42", req.query.sort = "desc"',
+    'req.query.id = "42", req.params.sort = "desc"',
+    'req.body.id = "42", req.query.sort = "desc"',
+    'req.params.id = 42 (number), req.params.sort = "desc"',
+    "A",
+  ],
+  [
+    45,
+    "Express",
+    "req.body is undefined in a POST route. What is the most likely fix?",
+    "Use app.use(express.json()) before the routes",
+    "Change POST to GET",
+    "Use req.data instead",
+    "Restart the computer",
+    "A",
+  ],
+  [
+    46,
+    "Express",
+    "Which is the correct way to write an error-handling middleware?",
+    "app.use((req, res, next) => { ... })",
+    "app.use((err, req, res, next) => { ... })",
+    "app.error((req, res) => { ... })",
+    "app.use((err, res) => { ... })",
+    "B",
+  ],
+  [
+    47,
+    "Express",
+    'Look at the order of these routes. What does a request to /users/new return?\n\napp.get("/users/:id", (req, res) => res.send("By ID"));\napp.get("/users/new", (req, res) => res.send("New form"));',
+    '"New form"',
+    '"By ID"',
+    "Both messages",
+    "404",
+    "B",
+  ],
+  [
+    48,
+    "Express",
+    "What is the difference between res.send() and res.json()?",
+    "No difference at all",
+    "res.json() converts the data to JSON and sets the Content-Type to application/json",
+    "res.send() only works with numbers",
+    "res.json() cannot send objects",
+    "B",
+  ],
+  [
+    49,
+    "Express",
+    "What does app.use('/api', router) do?",
+    "Runs the router only for exact /api",
+    "Mounts the router, so all its routes start with /api",
+    "Deletes the /api path",
+    "Makes the router public to all websites",
+    "B",
+  ],
+  [
+    50,
+    "Express",
+    "You use an async route handler in Express 4 and the database call fails (throws an error). What happens if you do NOT use try/catch?\n\napp.get('/data', async (req, res) => {\n  const data = await db.find();\n  res.json(data);\n});",
+    "Express error middleware catches it automatically",
+    "The error is not passed to Express error middleware, and the request may hang or crash the process",
+    "Express sends a clean 500 response",
+    "Nothing happens, the error is ignored safely",
+    "B",
+  ],
 ];
 
 async function seedQuestions() {
+  let connection;
+
   try {
-    console.log('🌱 Starting to seed questions...');
+    console.log("Starting to seed 50 exam questions...");
 
-    // Clear existing questions
-    await pool.execute('DELETE FROM questions');
-    console.log('✅ Cleared existing questions');
+    connection = await pool.getConnection();
+    await connection.beginTransaction();
 
-    // Insert all questions
-    for (const question of questions) {
-      await pool.execute(
-        `INSERT INTO questions 
+    await connection.execute("DELETE FROM questions");
+    console.log("Cleared existing questions");
+
+    for (const [
+      question_number,
+      section,
+      question_text,
+      option_a,
+      option_b,
+      option_c,
+      option_d,
+      correct_answer,
+    ] of questions) {
+      await connection.execute(
+        `INSERT INTO questions
          (question_number, section, question_text, option_a, option_b, option_c, option_d, correct_answer, points, time_limit)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
-          question.question_number,
-          question.section,
-          question.question_text,
-          question.option_a,
-          question.option_b,
-          question.option_c,
-          question.option_d,
-          question.correct_answer,
+          question_number,
+          section,
+          question_text,
+          option_a,
+          option_b,
+          option_c,
+          option_d,
+          correct_answer,
           1,
-          90
-        ]
+          90,
+        ],
       );
     }
 
-    console.log(`✅ Successfully seeded ${questions.length} questions!`);
-    process.exit(0);
+    await connection.commit();
+    console.log(`Successfully seeded ${questions.length} questions!`);
   } catch (error) {
-    console.error('❌ Error seeding questions:', error);
-    process.exit(1);
+    if (connection) {
+      await connection.rollback();
+    }
+
+    console.error("Error seeding questions:", error);
+    process.exitCode = 1;
+  } finally {
+    if (connection) connection.release();
+    await pool.end();
   }
 }
 
