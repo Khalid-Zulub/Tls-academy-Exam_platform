@@ -1,21 +1,24 @@
-import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import SidebarMenu from './SidebarMenu';
-import ProfileAvatar from './ProfileAvatar';
-import { fileToProfileImage, PROFILE_IMAGE_ACCEPT } from '../utils/profileImage';
-import './LayoutTemplate.css';
+import { useState } from "react";
+import { Outlet } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import SidebarMenu from "./SidebarMenu";
+import ProfileAvatar from "./ProfileAvatar";
+import {
+  fileToProfileImage,
+  PROFILE_IMAGE_ACCEPT,
+} from "../utils/profileImage";
+import "./LayoutTemplate.css";
 
 const LayoutTemplate = () => {
   const { user, logout, updateProfileImage } = useAuth();
-  const [photoError, setPhotoError] = useState('');
+  const [photoError, setPhotoError] = useState("");
   const [savingPhoto, setSavingPhoto] = useState(false);
 
   const handlePhotoChange = async (e) => {
     const file = e.target.files?.[0];
-    e.target.value = ''; // allow picking the same file again
+    e.target.value = ""; // allow picking the same file again
     if (!file) return;
-    setPhotoError('');
+    setPhotoError("");
     setSavingPhoto(true);
     try {
       const result = await updateProfileImage(await fileToProfileImage(file));
@@ -37,7 +40,11 @@ const LayoutTemplate = () => {
             <span className="header-subtitle">Telesom Academy</span>
           </div>
           <div className="header-right">
-            {photoError && <span className="photo-error" role="alert">{photoError}</span>}
+            {photoError && (
+              <span className="photo-error" role="alert">
+                {photoError}
+              </span>
+            )}
             <div className="header-user">
               <input
                 id="headerProfileImage"
@@ -49,11 +56,17 @@ const LayoutTemplate = () => {
               />
               <label
                 htmlFor="headerProfileImage"
-                className={`header-avatar${savingPhoto ? ' saving' : ''}`}
+                className={`header-avatar${savingPhoto ? " saving" : ""}`}
                 title="Change profile photo"
               >
-                <ProfileAvatar name={user?.name} image={user?.profileImage} size={36} />
-                <span className="header-avatar-hint" aria-hidden="true">✎</span>
+                <ProfileAvatar
+                  name={user?.name}
+                  image={user?.profileImage}
+                  size={36}
+                />
+                <span className="header-avatar-hint" aria-hidden="true">
+                  ✎
+                </span>
                 <span className="header-photo-input">Change profile photo</span>
               </label>
               <span className="user-name">{user?.name}</span>
@@ -80,7 +93,7 @@ const LayoutTemplate = () => {
 
       {/* Bottom Footer */}
       <footer className="layout-footer">
-        <p>&copy; 2024 Telesom Academy - Full Stack Developer Exam Platform</p>
+        <p>&copy; 2026 Telesom Academy - Full Stack Developer Exam Platform</p>
       </footer>
     </div>
   );
