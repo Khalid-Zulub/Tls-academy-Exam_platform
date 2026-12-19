@@ -1,39 +1,48 @@
-import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
-import ProfileAvatar from './ProfileAvatar';
-import { fileToProfileImage, PROFILE_IMAGE_ACCEPT } from '../utils/profileImage';
-import './Auth.css';
+import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate, Link } from "react-router-dom";
+import ProfileAvatar from "./ProfileAvatar";
+import {
+  fileToProfileImage,
+  PROFILE_IMAGE_ACCEPT,
+} from "../utils/profileImage";
+import "./Auth.css";
 
 const Register = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    mobile: '',
-    email: '',
-    password: '',
-    confirmPassword: ''
+    name: "",
+    mobile: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
   });
+
   const [profileImage, setProfileImage] = useState(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
   const { register } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
-    setError('');
+
+    setError("");
   };
 
   const handleImageChange = async (e) => {
     const file = e.target.files?.[0];
-    e.target.value = ''; // allow picking the same file again
+
+    e.target.value = "";
+
     if (!file) return;
+
     try {
       setProfileImage(await fileToProfileImage(file));
-      setError('');
+      setError("");
     } catch (err) {
       setError(err.message);
     }
@@ -41,42 +50,53 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     // Validation
-    if (!formData.name || !formData.mobile || !formData.email || !formData.password) {
-      setError('All fields are required');
-      return;
-    }
-
-    if (!profileImage) {
-      setError('Please upload a profile image');
+    if (
+      !formData.name ||
+      !formData.mobile ||
+      !formData.email ||
+      !formData.password
+    ) {
+      setError("All fields are required");
       return;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
+      setError("Passwords do not match");
       return;
     }
 
     if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters');
+      setError("Password must be at least 6 characters");
       return;
     }
 
     setLoading(true);
-    const result = await register(formData.name, formData.mobile, formData.email, formData.password, profileImage);
-    setLoading(false);
 
-    if (result.success) {
-      // Redirect based on user type
-      if (result.isAdmin) {
-        navigate('/manage-instances');
+    try {
+      const result = await register(
+        formData.name,
+        formData.mobile,
+        formData.email,
+        formData.password,
+        profileImage,
+      );
+
+      if (result.success) {
+        if (result.isAdmin) {
+          navigate("/manage-instances");
+        } else {
+          navigate("/exam-instances");
+        }
       } else {
-        navigate('/exam-instances');
+        setError(result.message);
       }
-    } else {
-      setError(result.message);
+    } catch (err) {
+      setError(err.message || "Registration failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -84,15 +104,23 @@ const Register = () => {
     <div className="auth-container">
       <div className="auth-card">
         <h2>Register for Exam</h2>
+
         <p className="subtitle">Telesom Academy - Full Stack Developer Exam</p>
 
         {error && <div className="error-message">{error}</div>}
 
         <form onSubmit={handleSubmit}>
+          {/* Profile Image - Optional */}
           <div className="form-group profile-image-group">
-            <label htmlFor="profileImage">Profile Image <span className="required-mark" aria-hidden="true">*</span></label>
+            <label htmlFor="profileImage">Profile Image (Optional)</label>
+
             <div className="profile-image-picker">
-              <ProfileAvatar name={formData.name} image={profileImage} size={72} />
+              <ProfileAvatar
+                name={formData.name}
+                image={profileImage}
+                size={72}
+              />
+
               <div className="profile-image-actions">
                 <input
                   id="profileImage"
@@ -100,18 +128,23 @@ const Register = () => {
                   accept={PROFILE_IMAGE_ACCEPT}
                   onChange={handleImageChange}
                   className="visually-hidden"
-                  aria-required="true"
                 />
+
                 <label htmlFor="profileImage" className="btn-image-upload">
-                  {profileImage ? 'Change photo' : 'Upload photo'}
+                  {profileImage ? "Change photo" : "Upload photo"}
                 </label>
-                <small className="field-hint">Required · PNG, JPEG or WebP</small>
+
+                <small className="field-hint">
+                  Optional · PNG, JPEG or WebP
+                </small>
               </div>
             </div>
           </div>
 
+          {/* Full Name */}
           <div className="form-group">
             <label>Full Name</label>
+
             <input
               type="text"
               name="name"
@@ -122,8 +155,10 @@ const Register = () => {
             />
           </div>
 
+          {/* Mobile Number */}
           <div className="form-group">
             <label>Mobile Number</label>
+
             <input
               type="tel"
               name="mobile"
@@ -134,8 +169,10 @@ const Register = () => {
             />
           </div>
 
+          {/* Email */}
           <div className="form-group">
             <label>Email</label>
+
             <input
               type="email"
               name="email"
@@ -146,8 +183,10 @@ const Register = () => {
             />
           </div>
 
+          {/* Password */}
           <div className="form-group">
             <label>Password</label>
+
             <input
               type="password"
               name="password"
@@ -158,8 +197,10 @@ const Register = () => {
             />
           </div>
 
+          {/* Confirm Password */}
           <div className="form-group">
             <label>Confirm Password</label>
+
             <input
               type="password"
               name="confirmPassword"
@@ -171,12 +212,12 @@ const Register = () => {
           </div>
 
           <button type="submit" className="btn-primary" disabled={loading}>
-            {loading ? 'Registering...' : 'Register'}
+            {loading ? "Registering..." : "Register"}
           </button>
         </form>
 
         <p className="auth-link">
-          Already have an account? <a href="/login">Login here</a>
+          Already have an account? <Link to="/login">Login here</Link>
         </p>
       </div>
     </div>
